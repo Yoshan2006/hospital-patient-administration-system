@@ -1,0 +1,1434 @@
+{
+  "actors": [
+    {
+      "id": "9d5a0d84-6838-59c3-95c6-99d27f910831",
+      "text": "Referring GP / hospital",
+      "type": "istar.Actor",
+      "x": 640,
+      "y": 350,
+      "customProperties": {
+        "Full name": "Referring GP or hospital"
+      },
+      "nodes": []
+    },
+    {
+      "id": "8a0ccde1-98a3-5136-9053-00f971689626",
+      "text": "Patient",
+      "type": "istar.Actor",
+      "x": 2300,
+      "y": 1450,
+      "customProperties": {
+        "Full name": "Patient / authorised representative"
+      },
+      "nodes": []
+    },
+    {
+      "id": "88a696f0-f8be-513c-b758-b2e307ddbff6",
+      "text": "Medical secretaries",
+      "type": "istar.Actor",
+      "x": 1120,
+      "y": 680,
+      "customProperties": {
+        "Full name": "Medical Secretaries"
+      },
+      "nodes": []
+    },
+    {
+      "id": "c893cda8-c0d2-5175-bb92-0faefe74e333",
+      "text": "Consultant",
+      "type": "istar.Actor",
+      "x": 1600,
+      "y": 1110,
+      "customProperties": {
+        "Full name": "Consultants / authorised clinical professionals"
+      },
+      "nodes": []
+    },
+    {
+      "id": "08c9c8d3-4050-5ecc-9299-3b25912b3a85",
+      "text": "Outpatient bookings",
+      "type": "istar.Actor",
+      "x": 2280,
+      "y": 610,
+      "customProperties": {
+        "Full name": "Outpatient Bookings Team"
+      },
+      "nodes": []
+    },
+    {
+      "id": "c6816dfa-1110-51d7-93e7-c6922bcbcda9",
+      "text": "Scheduling service",
+      "type": "istar.Actor",
+      "x": 3020,
+      "y": 300,
+      "customProperties": {
+        "Full name": "External scheduling service"
+      },
+      "nodes": []
+    },
+    {
+      "id": "a2492139-3707-5b9c-880b-6a73d9b95373",
+      "text": "Correspondence service",
+      "type": "istar.Actor",
+      "x": 1740,
+      "y": 230,
+      "customProperties": {
+        "Full name": "External correspondence service"
+      },
+      "nodes": []
+    },
+    {
+      "id": "9da8b288-2ce7-5f17-987d-f200cab49b4a",
+      "text": "Treatment bookings",
+      "type": "istar.Actor",
+      "x": 1110,
+      "y": 1920,
+      "customProperties": {
+        "Full name": "Treatment and Chemotherapy Bookings Team"
+      },
+      "nodes": []
+    },
+    {
+      "id": "8e235f8b-bb45-5c78-a5e7-48d1004c73e9",
+      "text": "Clinical services",
+      "type": "istar.Actor",
+      "x": 490,
+      "y": 2410,
+      "customProperties": {
+        "Full name": "External treatment, laboratory and imaging services (grouped)"
+      },
+      "nodes": []
+    },
+    {
+      "id": "2e023d1b-1a93-5088-b2b1-90dac0d36175",
+      "text": "Finance team",
+      "type": "istar.Actor",
+      "x": 2200,
+      "y": 2240,
+      "customProperties": {
+        "Full name": "Finance Team"
+      },
+      "nodes": []
+    },
+    {
+      "id": "b2a339e7-1cee-5745-a9b4-628e8cb65a01",
+      "text": "Payment provider",
+      "type": "istar.Actor",
+      "x": 3100,
+      "y": 2630,
+      "customProperties": {
+        "Full name": "External Payment Service Provider"
+      },
+      "nodes": []
+    },
+    {
+      "id": "eb5f5605-9bfa-5ca0-945e-a23223a81345",
+      "text": "Call handlers",
+      "type": "istar.Actor",
+      "x": 3020,
+      "y": 1490,
+      "customProperties": {
+        "Full name": "Call Handling Team"
+      },
+      "nodes": []
+    },
+    {
+      "id": "3699e9f9-e4fb-5fce-b4b2-7e2a94458ad7",
+      "text": "CNS team",
+      "type": "istar.Actor",
+      "x": 3490,
+      "y": 1050,
+      "customProperties": {
+        "Full name": "Clinical Nurse Specialist Team"
+      },
+      "nodes": []
+    },
+    {
+      "id": "def1b4da-4533-5c02-b0ef-a17045866d0f",
+      "text": "CNS admin support",
+      "type": "istar.Actor",
+      "x": 3850,
+      "y": 560,
+      "customProperties": {
+        "Full name": "Clinical Nurse Specialist Administrative Support Team"
+      },
+      "nodes": []
+    },
+    {
+      "id": "bc6a986c-f010-57fd-a4e2-5f3c39f85cdb",
+      "text": "Pathway coordinators",
+      "type": "istar.Actor",
+      "x": 340,
+      "y": 1150,
+      "customProperties": {
+        "Full name": "Patient Pathway Coordinators"
+      },
+      "nodes": []
+    },
+    {
+      "id": "907f0b55-7ddf-55a3-ac9f-8b180b908508",
+      "text": "Admin management",
+      "type": "istar.Actor",
+      "x": 340,
+      "y": 500,
+      "customProperties": {
+        "Full name": "Administrative Management Team / higher management (grouped)"
+      },
+      "nodes": []
+    },
+    {
+      "id": "c341979b-bddd-59e2-87d9-fa5861afa7ad",
+      "text": "HPAS",
+      "type": "istar.Actor",
+      "nodes": [],
+      "customProperties": {
+        "Full name": "Hospital Patient Administration System",
+        "Basis": "Proposed system, Case study pp. 1, 6–7; specification §7.1"
+      },
+      "x": 1500,
+      "y": 1570
+    }
+  ],
+  "orphans": [],
+  "dependencies": [
+    {
+      "id": "42692d51-ab29-58b5-b8c7-5eeb6fc6ac49",
+      "text": "Referral and supporting documents",
+      "type": "istar.Resource",
+      "x": 808,
+      "y": 501,
+      "source": "88a696f0-f8be-513c-b758-b2e307ddbff6",
+      "target": "9d5a0d84-6838-59c3-95c6-99d27f910831",
+      "customProperties": {
+        "Requirement": "FR 1.1–1.2",
+        "Source": "Case study p. 1"
+      }
+    },
+    {
+      "id": "c024a335-bc7b-5bec-b92d-93f504436ac9",
+      "text": "Checked referral",
+      "type": "istar.Resource",
+      "x": 1288,
+      "y": 881,
+      "source": "c893cda8-c0d2-5175-bb92-0faefe74e333",
+      "target": "88a696f0-f8be-513c-b758-b2e307ddbff6",
+      "customProperties": {
+        "Requirement": "FR 1.2–1.4",
+        "Source": "Case study p. 1"
+      }
+    },
+    {
+      "id": "911ad17c-b938-5a5e-aa75-a8ec809b16dc",
+      "text": "Accepted referral / authorised request",
+      "type": "istar.Resource",
+      "x": 1868,
+      "y": 846,
+      "source": "08c9c8d3-4050-5ecc-9299-3b25912b3a85",
+      "target": "c893cda8-c0d2-5175-bb92-0faefe74e333",
+      "customProperties": {
+        "Requirement": "FR 1.4; FR 2.1",
+        "Source": "Case study p. 1–2, 6"
+      }
+    },
+    {
+      "id": "6bf3347f-a35b-5c51-8c44-58e7f07eea5d",
+      "text": "Suitable slot confirmed",
+      "type": "istar.Goal",
+      "x": 2578,
+      "y": 441,
+      "source": "08c9c8d3-4050-5ecc-9299-3b25912b3a85",
+      "target": "c6816dfa-1110-51d7-93e7-c6922bcbcda9",
+      "customProperties": {
+        "Requirement": "FR 2.2–2.2b",
+        "Source": "Case study p. 2"
+      }
+    },
+    {
+      "id": "78c93984-4dfc-56d3-ad94-5053a02f59b7",
+      "text": "Appointment arranged and communicated",
+      "type": "istar.Goal",
+      "x": 2218,
+      "y": 1016,
+      "source": "8a0ccde1-98a3-5136-9053-00f971689626",
+      "target": "08c9c8d3-4050-5ecc-9299-3b25912b3a85",
+      "customProperties": {
+        "Requirement": "FR 2.2–2.3",
+        "Source": "Case study p. 2"
+      }
+    },
+    {
+      "id": "69ec3db6-eca7-547e-b757-f591cb34c372",
+      "text": "Send appointment letter",
+      "type": "istar.Task",
+      "x": 1938,
+      "y": 406,
+      "source": "08c9c8d3-4050-5ecc-9299-3b25912b3a85",
+      "target": "a2492139-3707-5b9c-880b-6a73d9b95373",
+      "customProperties": {
+        "Requirement": "FR 2.3",
+        "Source": "Case study p. 2"
+      }
+    },
+    {
+      "id": "26da79b1-6a08-5807-a8aa-788fe3126093",
+      "text": "Urgent or delayed cases",
+      "type": "istar.Resource",
+      "x": 1541,
+      "y": 678,
+      "source": "bc6a986c-f010-57fd-a4e2-5f3c39f85cdb",
+      "target": "08c9c8d3-4050-5ecc-9299-3b25912b3a85",
+      "customProperties": {
+        "Requirement": "FR 2.4–2.4a",
+        "Source": "Case study p. 2, 6"
+      }
+    },
+    {
+      "id": "1b8582b9-366e-58c4-9762-5d8660b4fb1a",
+      "text": "Authorised treatment request",
+      "type": "istar.Resource",
+      "x": 1200,
+      "y": 1639,
+      "source": "9da8b288-2ce7-5f17-987d-f200cab49b4a",
+      "target": "c893cda8-c0d2-5175-bb92-0faefe74e333",
+      "customProperties": {
+        "Requirement": "FR 3.1–3.2",
+        "Source": "Case study p. 2"
+      }
+    },
+    {
+      "id": "6bc8d96e-fce1-5cd3-bfd9-4801732bff59",
+      "text": "Treatment / test availability",
+      "type": "istar.Resource",
+      "x": 728,
+      "y": 2151,
+      "source": "9da8b288-2ce7-5f17-987d-f200cab49b4a",
+      "target": "8e235f8b-bb45-5c78-a5e7-48d1004c73e9",
+      "customProperties": {
+        "Requirement": "FR 3.3",
+        "Source": "Case study p. 2"
+      }
+    },
+    {
+      "id": "b3d5e0a4-fd32-5226-b889-b3724ee4ed5b",
+      "text": "Funding/payment clearance if required",
+      "type": "istar.Goal",
+      "x": 1583,
+      "y": 2066,
+      "source": "9da8b288-2ce7-5f17-987d-f200cab49b4a",
+      "target": "2e023d1b-1a93-5088-b2b1-90dac0d36175",
+      "customProperties": {
+        "Requirement": "FR 4.1–4.4",
+        "Source": "Case study p. 2–3"
+      }
+    },
+    {
+      "id": "15a9b7e1-256c-5df8-9fe0-b32b86eaabcc",
+      "text": "Payment / refund result",
+      "type": "istar.Resource",
+      "x": 2578,
+      "y": 2421,
+      "source": "2e023d1b-1a93-5088-b2b1-90dac0d36175",
+      "target": "b2a339e7-1cee-5745-a9b4-628e8cb65a01",
+      "customProperties": {
+        "Requirement": "FR 4.2–4.6",
+        "Source": "Case study p. 3–4"
+      }
+    },
+    {
+      "id": "7f234e00-db67-58c2-bb90-b9f42167876e",
+      "text": "Clinical change or urgent override reason",
+      "type": "istar.Resource",
+      "x": 1828,
+      "y": 1661,
+      "source": "2e023d1b-1a93-5088-b2b1-90dac0d36175",
+      "target": "c893cda8-c0d2-5175-bb92-0faefe74e333",
+      "customProperties": {
+        "Requirement": "FR 3.4; FR 4.4",
+        "Source": "Case study p. 3–4"
+      }
+    },
+    {
+      "id": "7ec9979d-ba3a-560c-915b-640bcd7193e9",
+      "text": "Enquiry answered or routed",
+      "type": "istar.Goal",
+      "x": 2588,
+      "y": 1456,
+      "source": "8a0ccde1-98a3-5136-9053-00f971689626",
+      "target": "eb5f5605-9bfa-5ca0-945e-a23223a81345",
+      "customProperties": {
+        "Requirement": "FR 5.1–5.2",
+        "Source": "Case study p. 4–5"
+      }
+    },
+    {
+      "id": "3862b1cc-683f-5f1a-9c77-875dc869b922",
+      "text": "Clinical enquiry handled",
+      "type": "istar.Goal",
+      "x": 3183,
+      "y": 1256,
+      "source": "eb5f5605-9bfa-5ca0-945e-a23223a81345",
+      "target": "3699e9f9-e4fb-5fce-b4b2-7e2a94458ad7",
+      "customProperties": {
+        "Requirement": "FR 5.2–5.3",
+        "Source": "Case study p. 4–5"
+      }
+    },
+    {
+      "id": "badb4efb-7513-50bc-a625-9c652966611f",
+      "text": "Financial enquiry handled",
+      "type": "istar.Goal",
+      "x": 2538,
+      "y": 1851,
+      "source": "eb5f5605-9bfa-5ca0-945e-a23223a81345",
+      "target": "2e023d1b-1a93-5088-b2b1-90dac0d36175",
+      "customProperties": {
+        "Requirement": "FR 5.2",
+        "Source": "Case study p. 4–5"
+      }
+    },
+    {
+      "id": "6fd71601-3584-506e-a0e5-16489d0913b2",
+      "text": "Administrative support",
+      "type": "istar.Task",
+      "x": 3598,
+      "y": 791,
+      "source": "3699e9f9-e4fb-5fce-b4b2-7e2a94458ad7",
+      "target": "def1b4da-4533-5c02-b0ef-a17045866d0f",
+      "customProperties": {
+        "Requirement": "Stakeholders §3; NFR 1 (role relationship proposed)",
+        "Source": "Case study p. 1; specification §3 (role relationship proposed)"
+      }
+    },
+    {
+      "id": "c00d459d-44d9-5420-87fa-0b685f5fc01a",
+      "text": "Type clinic letter when needed",
+      "type": "istar.Task",
+      "x": 1155,
+      "y": 1030,
+      "source": "c893cda8-c0d2-5175-bb92-0faefe74e333",
+      "target": "88a696f0-f8be-513c-b758-b2e307ddbff6",
+      "customProperties": {
+        "Requirement": "FR 6.1a",
+        "Source": "Client feedback 5 Nov, point 6"
+      }
+    },
+    {
+      "id": "914390f3-5256-5307-aed4-e3af8d77b011",
+      "text": "Approved clinical letter",
+      "type": "istar.Resource",
+      "x": 1503,
+      "y": 805,
+      "source": "88a696f0-f8be-513c-b758-b2e307ddbff6",
+      "target": "c893cda8-c0d2-5175-bb92-0faefe74e333",
+      "customProperties": {
+        "Requirement": "FR 6.1–6.2",
+        "Source": "Case study p. 5"
+      }
+    },
+    {
+      "id": "64e1ff98-e450-5d59-a76b-754403f8509e",
+      "text": "Distribute approved correspondence",
+      "type": "istar.Task",
+      "x": 1358,
+      "y": 441,
+      "source": "88a696f0-f8be-513c-b758-b2e307ddbff6",
+      "target": "a2492139-3707-5b9c-880b-6a73d9b95373",
+      "customProperties": {
+        "Requirement": "FR 6.2–6.3",
+        "Source": "Case study p. 5"
+      }
+    },
+    {
+      "id": "50f696c8-30e2-56f1-b2d9-e73171917a24",
+      "text": "Outstanding correspondence status",
+      "type": "istar.Resource",
+      "x": 658,
+      "y": 901,
+      "source": "bc6a986c-f010-57fd-a4e2-5f3c39f85cdb",
+      "target": "88a696f0-f8be-513c-b758-b2e307ddbff6",
+      "customProperties": {
+        "Requirement": "FR 6.3–6.5",
+        "Source": "Case study p. 5–6"
+      }
+    },
+    {
+      "id": "6720f54b-5b07-5739-932a-8684d8f6d8b9",
+      "text": "Escalated delay information",
+      "type": "istar.Resource",
+      "x": 268,
+      "y": 811,
+      "source": "907f0b55-7ddf-55a3-ac9f-8b180b908508",
+      "target": "bc6a986c-f010-57fd-a4e2-5f3c39f85cdb",
+      "customProperties": {
+        "Requirement": "FR 6.5; NFR 7",
+        "Source": "Case study p. 6–7"
+      }
+    },
+    {
+      "id": "dd2b15b5-809f-5313-b864-b9ea77fe5598",
+      "text": "Patient consent decision",
+      "type": "istar.Resource",
+      "x": 1878,
+      "y": 1266,
+      "source": "c893cda8-c0d2-5175-bb92-0faefe74e333",
+      "target": "8a0ccde1-98a3-5136-9053-00f971689626",
+      "customProperties": {
+        "Requirement": "FR 3.1",
+        "Source": "Case study p. 2"
+      }
+    },
+    {
+      "id": "6e79cd33-3c20-58cc-aa94-7087c00f5329",
+      "text": "Clinical support received",
+      "type": "istar.Goal",
+      "x": 2823,
+      "y": 1236,
+      "source": "8a0ccde1-98a3-5136-9053-00f971689626",
+      "target": "3699e9f9-e4fb-5fce-b4b2-7e2a94458ad7",
+      "customProperties": {
+        "Requirement": "FR 5.2",
+        "Source": "Case study p. 4–5"
+      }
+    },
+    {
+      "id": "a7078312-10a9-5e20-bb6f-6267c30bde24",
+      "text": "Timely appointments",
+      "type": "istar.Quality",
+      "x": 2421,
+      "y": 1150,
+      "source": "8a0ccde1-98a3-5136-9053-00f971689626",
+      "target": "08c9c8d3-4050-5ecc-9299-3b25912b3a85",
+      "customProperties": {
+        "Requirement": "FR 2.4; FR 2.4a",
+        "Source": "Case study pp. 2, 6; client feedback 3"
+      }
+    },
+    {
+      "id": "83d80fcf-d7aa-5dc3-b73a-583e29430fe0",
+      "text": "Confidential patient data",
+      "type": "istar.Quality",
+      "x": 1828,
+      "y": 1492,
+      "source": "8a0ccde1-98a3-5136-9053-00f971689626",
+      "target": "c341979b-bddd-59e2-87d9-fa5861afa7ad",
+      "customProperties": {
+        "Requirement": "NFR 1",
+        "Source": "Case study pp. 6–7"
+      }
+    },
+    {
+      "id": "4cb68195-2d17-5c73-a5b9-1e100beb0a5f",
+      "text": "Accessible communication",
+      "type": "istar.Quality",
+      "x": 1813,
+      "y": 1393,
+      "source": "8a0ccde1-98a3-5136-9053-00f971689626",
+      "target": "c341979b-bddd-59e2-87d9-fa5861afa7ad",
+      "customProperties": {
+        "Requirement": "NFR 6",
+        "Source": "Case study p. 7"
+      }
+    },
+    {
+      "id": "2e735463-2a8f-5326-9268-d56d146aa4ee",
+      "text": "Low administrative burden",
+      "type": "istar.Quality",
+      "x": 1478,
+      "y": 1322,
+      "source": "c893cda8-c0d2-5175-bb92-0faefe74e333",
+      "target": "c341979b-bddd-59e2-87d9-fa5861afa7ad",
+      "customProperties": {
+        "Requirement": "NFR 4",
+        "Source": "Case study p. 7"
+      }
+    },
+    {
+      "id": "da21ecce-1f7c-59c5-9abe-4ef1f4894fee",
+      "text": "Operational and pathway reports",
+      "type": "istar.Resource",
+      "x": 916,
+      "y": 947,
+      "source": "907f0b55-7ddf-55a3-ac9f-8b180b908508",
+      "target": "c341979b-bddd-59e2-87d9-fa5861afa7ad",
+      "customProperties": {
+        "Requirement": "NFR 7",
+        "Source": "Case study p. 7"
+      }
+    },
+    {
+      "id": "92d03c1a-4433-526f-8fb2-b177bba9594d",
+      "text": "Reliable booking coordination",
+      "type": "istar.Quality",
+      "x": 1233,
+      "y": 1727,
+      "source": "9da8b288-2ce7-5f17-987d-f200cab49b4a",
+      "target": "c341979b-bddd-59e2-87d9-fa5861afa7ad",
+      "customProperties": {
+        "Requirement": "FR 3.3; NFR 5",
+        "Source": "Case study pp. 2, 6–7"
+      }
+    },
+    {
+      "id": "e92bb58a-4690-5a44-8d8e-8c829db1f184",
+      "text": "Auditable accountability",
+      "type": "istar.Quality",
+      "x": 712,
+      "y": 1164,
+      "source": "907f0b55-7ddf-55a3-ac9f-8b180b908508",
+      "target": "c341979b-bddd-59e2-87d9-fa5861afa7ad",
+      "customProperties": {
+        "Requirement": "NFR 2",
+        "Source": "Case study pp. 6–7"
+      }
+    },
+    {
+      "id": "8dedb294-3c3a-58e2-92e0-40882b91d2a4",
+      "text": "Accurate patient identification",
+      "type": "istar.Quality",
+      "x": 1054,
+      "y": 1186,
+      "source": "88a696f0-f8be-513c-b758-b2e307ddbff6",
+      "target": "c341979b-bddd-59e2-87d9-fa5861afa7ad",
+      "customProperties": {
+        "Requirement": "NFR 3",
+        "Source": "Case study pp. 6–7"
+      }
+    },
+    {
+      "id": "b1213775-a934-5ad2-926c-2af5a911af8d",
+      "text": "Booking details and references",
+      "type": "istar.Resource",
+      "x": 1818,
+      "y": 1076,
+      "source": "08c9c8d3-4050-5ecc-9299-3b25912b3a85",
+      "target": "c341979b-bddd-59e2-87d9-fa5861afa7ad",
+      "customProperties": {
+        "Requirement": "FR 2.2a; FR 2.2b",
+        "Source": "Case study p. 2; client feedback 5"
+      }
+    },
+    {
+      "id": "ecd1bc8e-9782-5eb0-b502-c4252b04ac5e",
+      "text": "Paid appointment change details",
+      "type": "istar.Resource",
+      "x": 2082,
+      "y": 1129,
+      "source": "2e023d1b-1a93-5088-b2b1-90dac0d36175",
+      "target": "08c9c8d3-4050-5ecc-9299-3b25912b3a85",
+      "customProperties": {
+        "Requirement": "FR 2.5; FR 4.6",
+        "Source": "Case study p. 6"
+      }
+    },
+    {
+      "id": "a127e3d8-ddd0-5945-8760-b45aabda6ba2",
+      "text": "Clinical next-action decision when needed",
+      "type": "istar.Resource",
+      "x": 1750,
+      "y": 685,
+      "source": "08c9c8d3-4050-5ecc-9299-3b25912b3a85",
+      "target": "c893cda8-c0d2-5175-bb92-0faefe74e333",
+      "customProperties": {
+        "Requirement": "FR 2.5",
+        "Source": "Case study p. 6"
+      }
+    },
+    {
+      "id": "586c68a5-42af-5694-8558-71400420b8cb",
+      "text": "Waiting times and outstanding letters",
+      "type": "istar.Resource",
+      "x": 848,
+      "y": 1346,
+      "source": "bc6a986c-f010-57fd-a4e2-5f3c39f85cdb",
+      "target": "c341979b-bddd-59e2-87d9-fa5861afa7ad",
+      "customProperties": {
+        "Requirement": "FR 2.4a; FR 6.4; NFR 7",
+        "Source": "Case study pp. 2, 5–7; client feedback 3, 6"
+      }
+    },
+    {
+      "id": "37845af4-3cde-50a8-9981-2112f87d7251",
+      "text": "Referral outcome notice when appropriate",
+      "type": "istar.Resource",
+      "x": 1372,
+      "y": 565,
+      "source": "9d5a0d84-6838-59c3-95c6-99d27f910831",
+      "target": "08c9c8d3-4050-5ecc-9299-3b25912b3a85",
+      "customProperties": {
+        "Requirement": "FR 2.5",
+        "Source": "Case study p. 6"
+      }
+    }
+  ],
+  "links": [
+    {
+      "id": "edf8608a-b307-5cf3-be01-cc84a849c900",
+      "type": "istar.DependencyLink",
+      "source": "88a696f0-f8be-513c-b758-b2e307ddbff6",
+      "target": "42692d51-ab29-58b5-b8c7-5eeb6fc6ac49"
+    },
+    {
+      "id": "8a373b5e-ea0c-5874-af89-734a3073e1a8",
+      "type": "istar.DependencyLink",
+      "source": "42692d51-ab29-58b5-b8c7-5eeb6fc6ac49",
+      "target": "9d5a0d84-6838-59c3-95c6-99d27f910831"
+    },
+    {
+      "id": "9070d73e-dba6-5db8-9be3-61ebd30d3cab",
+      "type": "istar.DependencyLink",
+      "source": "c893cda8-c0d2-5175-bb92-0faefe74e333",
+      "target": "c024a335-bc7b-5bec-b92d-93f504436ac9"
+    },
+    {
+      "id": "01b46b0b-57df-5a9d-9794-e7876a4129e2",
+      "type": "istar.DependencyLink",
+      "source": "c024a335-bc7b-5bec-b92d-93f504436ac9",
+      "target": "88a696f0-f8be-513c-b758-b2e307ddbff6"
+    },
+    {
+      "id": "c9f8f487-0781-5d75-b959-97b24b712797",
+      "type": "istar.DependencyLink",
+      "source": "08c9c8d3-4050-5ecc-9299-3b25912b3a85",
+      "target": "911ad17c-b938-5a5e-aa75-a8ec809b16dc"
+    },
+    {
+      "id": "6e505fc0-507c-5818-9e3b-a4ae5e6c1381",
+      "type": "istar.DependencyLink",
+      "source": "911ad17c-b938-5a5e-aa75-a8ec809b16dc",
+      "target": "c893cda8-c0d2-5175-bb92-0faefe74e333"
+    },
+    {
+      "id": "7dc93d73-aa2a-573d-bea7-baa2d7a379c0",
+      "type": "istar.DependencyLink",
+      "source": "08c9c8d3-4050-5ecc-9299-3b25912b3a85",
+      "target": "6bf3347f-a35b-5c51-8c44-58e7f07eea5d"
+    },
+    {
+      "id": "4e987f6a-6c6e-5638-9237-02b6d759c739",
+      "type": "istar.DependencyLink",
+      "source": "6bf3347f-a35b-5c51-8c44-58e7f07eea5d",
+      "target": "c6816dfa-1110-51d7-93e7-c6922bcbcda9"
+    },
+    {
+      "id": "559f69b6-c88e-5b83-9538-8b5132491f14",
+      "type": "istar.DependencyLink",
+      "source": "8a0ccde1-98a3-5136-9053-00f971689626",
+      "target": "78c93984-4dfc-56d3-ad94-5053a02f59b7"
+    },
+    {
+      "id": "f1e0129d-60a6-514b-a90a-e8aff5a80d83",
+      "type": "istar.DependencyLink",
+      "source": "78c93984-4dfc-56d3-ad94-5053a02f59b7",
+      "target": "08c9c8d3-4050-5ecc-9299-3b25912b3a85"
+    },
+    {
+      "id": "a13cbb20-e3d1-5f3a-851a-3f7541fe035f",
+      "type": "istar.DependencyLink",
+      "source": "08c9c8d3-4050-5ecc-9299-3b25912b3a85",
+      "target": "69ec3db6-eca7-547e-b757-f591cb34c372"
+    },
+    {
+      "id": "f0cce614-1198-548e-adc5-3cc68ad49a7a",
+      "type": "istar.DependencyLink",
+      "source": "69ec3db6-eca7-547e-b757-f591cb34c372",
+      "target": "a2492139-3707-5b9c-880b-6a73d9b95373"
+    },
+    {
+      "id": "7179c2c8-7026-5d03-84a4-d9929af57b1d",
+      "type": "istar.DependencyLink",
+      "source": "bc6a986c-f010-57fd-a4e2-5f3c39f85cdb",
+      "target": "26da79b1-6a08-5807-a8aa-788fe3126093"
+    },
+    {
+      "id": "a0cf7700-33af-5cae-8688-dab76d3d0329",
+      "type": "istar.DependencyLink",
+      "source": "26da79b1-6a08-5807-a8aa-788fe3126093",
+      "target": "08c9c8d3-4050-5ecc-9299-3b25912b3a85"
+    },
+    {
+      "id": "c364800a-e608-57df-95e3-91ecf9b21095",
+      "type": "istar.DependencyLink",
+      "source": "9da8b288-2ce7-5f17-987d-f200cab49b4a",
+      "target": "1b8582b9-366e-58c4-9762-5d8660b4fb1a"
+    },
+    {
+      "id": "ff613297-b8c7-5f03-8e7c-d401880628f8",
+      "type": "istar.DependencyLink",
+      "source": "1b8582b9-366e-58c4-9762-5d8660b4fb1a",
+      "target": "c893cda8-c0d2-5175-bb92-0faefe74e333"
+    },
+    {
+      "id": "084349c9-6a3c-5ff7-a28c-3c094f06334f",
+      "type": "istar.DependencyLink",
+      "source": "9da8b288-2ce7-5f17-987d-f200cab49b4a",
+      "target": "6bc8d96e-fce1-5cd3-bfd9-4801732bff59"
+    },
+    {
+      "id": "567adbf3-8e5f-5590-af7a-71ec7e512ed4",
+      "type": "istar.DependencyLink",
+      "source": "6bc8d96e-fce1-5cd3-bfd9-4801732bff59",
+      "target": "8e235f8b-bb45-5c78-a5e7-48d1004c73e9"
+    },
+    {
+      "id": "d5c221ca-84d9-5242-9570-5e02358fbc50",
+      "type": "istar.DependencyLink",
+      "source": "9da8b288-2ce7-5f17-987d-f200cab49b4a",
+      "target": "b3d5e0a4-fd32-5226-b889-b3724ee4ed5b"
+    },
+    {
+      "id": "0276228a-7e62-56b3-ac97-16745efaf4a2",
+      "type": "istar.DependencyLink",
+      "source": "b3d5e0a4-fd32-5226-b889-b3724ee4ed5b",
+      "target": "2e023d1b-1a93-5088-b2b1-90dac0d36175"
+    },
+    {
+      "id": "7c212109-1ef2-5f59-912e-7e94ee62416e",
+      "type": "istar.DependencyLink",
+      "source": "2e023d1b-1a93-5088-b2b1-90dac0d36175",
+      "target": "15a9b7e1-256c-5df8-9fe0-b32b86eaabcc"
+    },
+    {
+      "id": "c4649158-dcf0-58ff-84e1-8f22f972df9f",
+      "type": "istar.DependencyLink",
+      "source": "15a9b7e1-256c-5df8-9fe0-b32b86eaabcc",
+      "target": "b2a339e7-1cee-5745-a9b4-628e8cb65a01"
+    },
+    {
+      "id": "d6bff2a0-8ef3-55cb-9ab6-cc7bfea39f67",
+      "type": "istar.DependencyLink",
+      "source": "2e023d1b-1a93-5088-b2b1-90dac0d36175",
+      "target": "7f234e00-db67-58c2-bb90-b9f42167876e"
+    },
+    {
+      "id": "5791ce82-48e2-5de5-8fbe-7d99d67cbf4a",
+      "type": "istar.DependencyLink",
+      "source": "7f234e00-db67-58c2-bb90-b9f42167876e",
+      "target": "c893cda8-c0d2-5175-bb92-0faefe74e333"
+    },
+    {
+      "id": "ba12491d-d28f-5db6-b698-84398a2d88ab",
+      "type": "istar.DependencyLink",
+      "source": "8a0ccde1-98a3-5136-9053-00f971689626",
+      "target": "7ec9979d-ba3a-560c-915b-640bcd7193e9"
+    },
+    {
+      "id": "4e150a9d-4870-51a7-bd2f-8cb217b1ff32",
+      "type": "istar.DependencyLink",
+      "source": "7ec9979d-ba3a-560c-915b-640bcd7193e9",
+      "target": "eb5f5605-9bfa-5ca0-945e-a23223a81345"
+    },
+    {
+      "id": "f1bb8cd5-6738-5f2b-91c9-739c2d11cfca",
+      "type": "istar.DependencyLink",
+      "source": "eb5f5605-9bfa-5ca0-945e-a23223a81345",
+      "target": "3862b1cc-683f-5f1a-9c77-875dc869b922"
+    },
+    {
+      "id": "1772386c-5117-5a37-a439-ea2dbfa293e7",
+      "type": "istar.DependencyLink",
+      "source": "3862b1cc-683f-5f1a-9c77-875dc869b922",
+      "target": "3699e9f9-e4fb-5fce-b4b2-7e2a94458ad7"
+    },
+    {
+      "id": "6d24b0a6-99ad-517b-a2bb-465f81b2b541",
+      "type": "istar.DependencyLink",
+      "source": "eb5f5605-9bfa-5ca0-945e-a23223a81345",
+      "target": "badb4efb-7513-50bc-a625-9c652966611f"
+    },
+    {
+      "id": "c469705f-6b57-5e63-9b48-57dec2f37d1a",
+      "type": "istar.DependencyLink",
+      "source": "badb4efb-7513-50bc-a625-9c652966611f",
+      "target": "2e023d1b-1a93-5088-b2b1-90dac0d36175"
+    },
+    {
+      "id": "d4fd3719-0df7-52ca-87f0-d8bd323d7a96",
+      "type": "istar.DependencyLink",
+      "source": "3699e9f9-e4fb-5fce-b4b2-7e2a94458ad7",
+      "target": "6fd71601-3584-506e-a0e5-16489d0913b2"
+    },
+    {
+      "id": "e6d8dbb6-f607-5075-beb9-9515d861d776",
+      "type": "istar.DependencyLink",
+      "source": "6fd71601-3584-506e-a0e5-16489d0913b2",
+      "target": "def1b4da-4533-5c02-b0ef-a17045866d0f"
+    },
+    {
+      "id": "e3489af9-2d5a-5fcb-8b3c-2f2b628b428e",
+      "type": "istar.DependencyLink",
+      "source": "c893cda8-c0d2-5175-bb92-0faefe74e333",
+      "target": "c00d459d-44d9-5420-87fa-0b685f5fc01a"
+    },
+    {
+      "id": "29b2ad58-cbce-5f52-a629-33e03f475105",
+      "type": "istar.DependencyLink",
+      "source": "c00d459d-44d9-5420-87fa-0b685f5fc01a",
+      "target": "88a696f0-f8be-513c-b758-b2e307ddbff6"
+    },
+    {
+      "id": "8f6aec51-3101-5a2e-9efb-8ad823f0bb96",
+      "type": "istar.DependencyLink",
+      "source": "88a696f0-f8be-513c-b758-b2e307ddbff6",
+      "target": "914390f3-5256-5307-aed4-e3af8d77b011"
+    },
+    {
+      "id": "c386e19d-75da-553c-aa49-259dd1e10ccc",
+      "type": "istar.DependencyLink",
+      "source": "914390f3-5256-5307-aed4-e3af8d77b011",
+      "target": "c893cda8-c0d2-5175-bb92-0faefe74e333"
+    },
+    {
+      "id": "d23c4f14-ce5a-59eb-9cad-196559912c7a",
+      "type": "istar.DependencyLink",
+      "source": "88a696f0-f8be-513c-b758-b2e307ddbff6",
+      "target": "64e1ff98-e450-5d59-a76b-754403f8509e"
+    },
+    {
+      "id": "19053471-b27a-50f8-a74b-d0fd040f69f4",
+      "type": "istar.DependencyLink",
+      "source": "64e1ff98-e450-5d59-a76b-754403f8509e",
+      "target": "a2492139-3707-5b9c-880b-6a73d9b95373"
+    },
+    {
+      "id": "e1fe21c3-cd77-5691-87a7-69f8c176887c",
+      "type": "istar.DependencyLink",
+      "source": "bc6a986c-f010-57fd-a4e2-5f3c39f85cdb",
+      "target": "50f696c8-30e2-56f1-b2d9-e73171917a24"
+    },
+    {
+      "id": "a077b4c9-4815-55a0-88f0-bba9b751affd",
+      "type": "istar.DependencyLink",
+      "source": "50f696c8-30e2-56f1-b2d9-e73171917a24",
+      "target": "88a696f0-f8be-513c-b758-b2e307ddbff6"
+    },
+    {
+      "id": "b20b59dd-1a43-53ec-b226-480dc3a26c95",
+      "type": "istar.DependencyLink",
+      "source": "907f0b55-7ddf-55a3-ac9f-8b180b908508",
+      "target": "6720f54b-5b07-5739-932a-8684d8f6d8b9"
+    },
+    {
+      "id": "342f6356-5d1b-579a-9df9-63c8ab60d150",
+      "type": "istar.DependencyLink",
+      "source": "6720f54b-5b07-5739-932a-8684d8f6d8b9",
+      "target": "bc6a986c-f010-57fd-a4e2-5f3c39f85cdb"
+    },
+    {
+      "id": "31dceb4e-600e-5703-8d4d-6b81c1b2a8ac",
+      "type": "istar.DependencyLink",
+      "source": "c893cda8-c0d2-5175-bb92-0faefe74e333",
+      "target": "dd2b15b5-809f-5313-b864-b9ea77fe5598"
+    },
+    {
+      "id": "8c59489b-5008-54ac-b1e7-9933a058909d",
+      "type": "istar.DependencyLink",
+      "source": "dd2b15b5-809f-5313-b864-b9ea77fe5598",
+      "target": "8a0ccde1-98a3-5136-9053-00f971689626"
+    },
+    {
+      "id": "61a0ec8c-00fa-5655-8e8c-a781312fd1a5",
+      "type": "istar.DependencyLink",
+      "source": "8a0ccde1-98a3-5136-9053-00f971689626",
+      "target": "6e79cd33-3c20-58cc-aa94-7087c00f5329"
+    },
+    {
+      "id": "045da4a7-591b-5d68-ad37-73a71a6a7675",
+      "type": "istar.DependencyLink",
+      "source": "6e79cd33-3c20-58cc-aa94-7087c00f5329",
+      "target": "3699e9f9-e4fb-5fce-b4b2-7e2a94458ad7"
+    },
+    {
+      "id": "d07feb5f-f972-5e17-8d93-fe653631a288",
+      "type": "istar.DependencyLink",
+      "source": "8a0ccde1-98a3-5136-9053-00f971689626",
+      "target": "a7078312-10a9-5e20-bb6f-6267c30bde24"
+    },
+    {
+      "id": "8c66189a-10fe-5408-88af-cb08829dd26d",
+      "type": "istar.DependencyLink",
+      "source": "a7078312-10a9-5e20-bb6f-6267c30bde24",
+      "target": "08c9c8d3-4050-5ecc-9299-3b25912b3a85"
+    },
+    {
+      "id": "3e3d937b-6429-5df8-84fd-7c18b54c0d64",
+      "type": "istar.DependencyLink",
+      "source": "8a0ccde1-98a3-5136-9053-00f971689626",
+      "target": "83d80fcf-d7aa-5dc3-b73a-583e29430fe0"
+    },
+    {
+      "id": "a400f3e4-4670-5e20-8bfd-db58934a07a6",
+      "type": "istar.DependencyLink",
+      "source": "83d80fcf-d7aa-5dc3-b73a-583e29430fe0",
+      "target": "c341979b-bddd-59e2-87d9-fa5861afa7ad"
+    },
+    {
+      "id": "46862d25-e970-5036-913f-e3d98ab4a4ab",
+      "type": "istar.DependencyLink",
+      "source": "8a0ccde1-98a3-5136-9053-00f971689626",
+      "target": "4cb68195-2d17-5c73-a5b9-1e100beb0a5f"
+    },
+    {
+      "id": "502a040f-dbd8-5fe7-8408-5c9f194b1e2d",
+      "type": "istar.DependencyLink",
+      "source": "4cb68195-2d17-5c73-a5b9-1e100beb0a5f",
+      "target": "c341979b-bddd-59e2-87d9-fa5861afa7ad"
+    },
+    {
+      "id": "1187e11f-d0f8-5f8b-a7e5-ccd3966e54f6",
+      "type": "istar.DependencyLink",
+      "source": "c893cda8-c0d2-5175-bb92-0faefe74e333",
+      "target": "2e735463-2a8f-5326-9268-d56d146aa4ee"
+    },
+    {
+      "id": "0f57a3eb-4f72-53e8-be0d-547503b887d9",
+      "type": "istar.DependencyLink",
+      "source": "2e735463-2a8f-5326-9268-d56d146aa4ee",
+      "target": "c341979b-bddd-59e2-87d9-fa5861afa7ad"
+    },
+    {
+      "id": "c378191b-e434-55f9-8a8e-1c5af141ebc9",
+      "type": "istar.DependencyLink",
+      "source": "907f0b55-7ddf-55a3-ac9f-8b180b908508",
+      "target": "da21ecce-1f7c-59c5-9abe-4ef1f4894fee"
+    },
+    {
+      "id": "e2e22310-e0ea-5a0c-a362-e1380a4aa4c4",
+      "type": "istar.DependencyLink",
+      "source": "da21ecce-1f7c-59c5-9abe-4ef1f4894fee",
+      "target": "c341979b-bddd-59e2-87d9-fa5861afa7ad"
+    },
+    {
+      "id": "0d08e858-6457-57ed-8ef1-aec763fab460",
+      "type": "istar.DependencyLink",
+      "source": "9da8b288-2ce7-5f17-987d-f200cab49b4a",
+      "target": "92d03c1a-4433-526f-8fb2-b177bba9594d"
+    },
+    {
+      "id": "38a07120-9a33-5712-883c-40d9d9499e31",
+      "type": "istar.DependencyLink",
+      "source": "92d03c1a-4433-526f-8fb2-b177bba9594d",
+      "target": "c341979b-bddd-59e2-87d9-fa5861afa7ad"
+    },
+    {
+      "id": "9e95b3e1-236b-55f5-84f6-a719c001e910",
+      "type": "istar.DependencyLink",
+      "source": "907f0b55-7ddf-55a3-ac9f-8b180b908508",
+      "target": "e92bb58a-4690-5a44-8d8e-8c829db1f184"
+    },
+    {
+      "id": "cad88401-d30c-5f40-af01-7de97f9be1f9",
+      "type": "istar.DependencyLink",
+      "source": "e92bb58a-4690-5a44-8d8e-8c829db1f184",
+      "target": "c341979b-bddd-59e2-87d9-fa5861afa7ad"
+    },
+    {
+      "id": "6657ca42-afee-531f-aa9c-23b750865724",
+      "type": "istar.DependencyLink",
+      "source": "88a696f0-f8be-513c-b758-b2e307ddbff6",
+      "target": "8dedb294-3c3a-58e2-92e0-40882b91d2a4"
+    },
+    {
+      "id": "7e4c019e-2a7f-5a06-8cde-f521db67c45d",
+      "type": "istar.DependencyLink",
+      "source": "8dedb294-3c3a-58e2-92e0-40882b91d2a4",
+      "target": "c341979b-bddd-59e2-87d9-fa5861afa7ad"
+    },
+    {
+      "id": "37bdc64c-8fde-5339-8987-d6ca8964069f",
+      "type": "istar.DependencyLink",
+      "source": "08c9c8d3-4050-5ecc-9299-3b25912b3a85",
+      "target": "b1213775-a934-5ad2-926c-2af5a911af8d"
+    },
+    {
+      "id": "84d5902a-428b-5b88-8d5f-a9c9b169de7e",
+      "type": "istar.DependencyLink",
+      "source": "b1213775-a934-5ad2-926c-2af5a911af8d",
+      "target": "c341979b-bddd-59e2-87d9-fa5861afa7ad"
+    },
+    {
+      "id": "521b32bf-570d-557f-9c48-a563d879e2e7",
+      "type": "istar.DependencyLink",
+      "source": "2e023d1b-1a93-5088-b2b1-90dac0d36175",
+      "target": "ecd1bc8e-9782-5eb0-b502-c4252b04ac5e"
+    },
+    {
+      "id": "d87391c6-b2a5-5d95-bb48-03e13bd8a44c",
+      "type": "istar.DependencyLink",
+      "source": "ecd1bc8e-9782-5eb0-b502-c4252b04ac5e",
+      "target": "08c9c8d3-4050-5ecc-9299-3b25912b3a85"
+    },
+    {
+      "id": "3ae3163e-844e-56bc-99c7-725289b08431",
+      "type": "istar.DependencyLink",
+      "source": "08c9c8d3-4050-5ecc-9299-3b25912b3a85",
+      "target": "a127e3d8-ddd0-5945-8760-b45aabda6ba2"
+    },
+    {
+      "id": "645d29ad-ba62-504d-9e89-62f909b4da30",
+      "type": "istar.DependencyLink",
+      "source": "a127e3d8-ddd0-5945-8760-b45aabda6ba2",
+      "target": "c893cda8-c0d2-5175-bb92-0faefe74e333"
+    },
+    {
+      "id": "4b7a492e-aa38-5f2f-a712-de09160b837d",
+      "type": "istar.DependencyLink",
+      "source": "bc6a986c-f010-57fd-a4e2-5f3c39f85cdb",
+      "target": "586c68a5-42af-5694-8558-71400420b8cb"
+    },
+    {
+      "id": "986ee710-13ef-5cea-93f3-76fa3bbaf6f0",
+      "type": "istar.DependencyLink",
+      "source": "586c68a5-42af-5694-8558-71400420b8cb",
+      "target": "c341979b-bddd-59e2-87d9-fa5861afa7ad"
+    },
+    {
+      "id": "88eb58d0-be41-5b69-80b9-b4deef6759ef",
+      "type": "istar.DependencyLink",
+      "source": "9d5a0d84-6838-59c3-95c6-99d27f910831",
+      "target": "37845af4-3cde-50a8-9981-2112f87d7251"
+    },
+    {
+      "id": "1e2963ce-3d88-579c-bfca-0ed994c7a27e",
+      "type": "istar.DependencyLink",
+      "source": "37845af4-3cde-50a8-9981-2112f87d7251",
+      "target": "08c9c8d3-4050-5ecc-9299-3b25912b3a85"
+    }
+  ],
+  "display": {
+    "9d5a0d84-6838-59c3-95c6-99d27f910831": {
+      "collapsed": true
+    },
+    "8a0ccde1-98a3-5136-9053-00f971689626": {
+      "collapsed": true
+    },
+    "88a696f0-f8be-513c-b758-b2e307ddbff6": {
+      "collapsed": true
+    },
+    "c893cda8-c0d2-5175-bb92-0faefe74e333": {
+      "collapsed": true
+    },
+    "08c9c8d3-4050-5ecc-9299-3b25912b3a85": {
+      "collapsed": true
+    },
+    "c6816dfa-1110-51d7-93e7-c6922bcbcda9": {
+      "collapsed": true
+    },
+    "a2492139-3707-5b9c-880b-6a73d9b95373": {
+      "collapsed": true
+    },
+    "9da8b288-2ce7-5f17-987d-f200cab49b4a": {
+      "collapsed": true
+    },
+    "8e235f8b-bb45-5c78-a5e7-48d1004c73e9": {
+      "collapsed": true
+    },
+    "2e023d1b-1a93-5088-b2b1-90dac0d36175": {
+      "collapsed": true
+    },
+    "b2a339e7-1cee-5745-a9b4-628e8cb65a01": {
+      "collapsed": true
+    },
+    "eb5f5605-9bfa-5ca0-945e-a23223a81345": {
+      "collapsed": true
+    },
+    "3699e9f9-e4fb-5fce-b4b2-7e2a94458ad7": {
+      "collapsed": true
+    },
+    "def1b4da-4533-5c02-b0ef-a17045866d0f": {
+      "collapsed": true
+    },
+    "bc6a986c-f010-57fd-a4e2-5f3c39f85cdb": {
+      "collapsed": true
+    },
+    "907f0b55-7ddf-55a3-ac9f-8b180b908508": {
+      "collapsed": true
+    },
+    "c341979b-bddd-59e2-87d9-fa5861afa7ad": {
+      "collapsed": true
+    },
+    "42692d51-ab29-58b5-b8c7-5eeb6fc6ac49": {
+      "width": 184,
+      "height": 68
+    },
+    "c024a335-bc7b-5bec-b92d-93f504436ac9": {
+      "width": 184,
+      "height": 68
+    },
+    "911ad17c-b938-5a5e-aa75-a8ec809b16dc": {
+      "width": 184,
+      "height": 68
+    },
+    "6bf3347f-a35b-5c51-8c44-58e7f07eea5d": {
+      "width": 184,
+      "height": 68
+    },
+    "78c93984-4dfc-56d3-ad94-5053a02f59b7": {
+      "width": 184,
+      "height": 68
+    },
+    "69ec3db6-eca7-547e-b757-f591cb34c372": {
+      "width": 184,
+      "height": 68
+    },
+    "26da79b1-6a08-5807-a8aa-788fe3126093": {
+      "width": 184,
+      "height": 68
+    },
+    "1b8582b9-366e-58c4-9762-5d8660b4fb1a": {
+      "width": 184,
+      "height": 68
+    },
+    "6bc8d96e-fce1-5cd3-bfd9-4801732bff59": {
+      "width": 184,
+      "height": 68
+    },
+    "b3d5e0a4-fd32-5226-b889-b3724ee4ed5b": {
+      "width": 184,
+      "height": 68
+    },
+    "15a9b7e1-256c-5df8-9fe0-b32b86eaabcc": {
+      "width": 184,
+      "height": 68
+    },
+    "7f234e00-db67-58c2-bb90-b9f42167876e": {
+      "width": 184,
+      "height": 68
+    },
+    "7ec9979d-ba3a-560c-915b-640bcd7193e9": {
+      "width": 184,
+      "height": 68
+    },
+    "3862b1cc-683f-5f1a-9c77-875dc869b922": {
+      "width": 184,
+      "height": 68
+    },
+    "badb4efb-7513-50bc-a625-9c652966611f": {
+      "width": 184,
+      "height": 68
+    },
+    "6fd71601-3584-506e-a0e5-16489d0913b2": {
+      "width": 184,
+      "height": 68
+    },
+    "c00d459d-44d9-5420-87fa-0b685f5fc01a": {
+      "width": 184,
+      "height": 68
+    },
+    "914390f3-5256-5307-aed4-e3af8d77b011": {
+      "width": 184,
+      "height": 68
+    },
+    "64e1ff98-e450-5d59-a76b-754403f8509e": {
+      "width": 184,
+      "height": 68
+    },
+    "50f696c8-30e2-56f1-b2d9-e73171917a24": {
+      "width": 184,
+      "height": 68
+    },
+    "6720f54b-5b07-5739-932a-8684d8f6d8b9": {
+      "width": 184,
+      "height": 68
+    },
+    "dd2b15b5-809f-5313-b864-b9ea77fe5598": {
+      "width": 184,
+      "height": 68
+    },
+    "6e79cd33-3c20-58cc-aa94-7087c00f5329": {
+      "width": 184,
+      "height": 68
+    },
+    "a7078312-10a9-5e20-bb6f-6267c30bde24": {
+      "width": 184,
+      "height": 76
+    },
+    "83d80fcf-d7aa-5dc3-b73a-583e29430fe0": {
+      "width": 184,
+      "height": 76
+    },
+    "4cb68195-2d17-5c73-a5b9-1e100beb0a5f": {
+      "width": 184,
+      "height": 76
+    },
+    "2e735463-2a8f-5326-9268-d56d146aa4ee": {
+      "width": 184,
+      "height": 76
+    },
+    "da21ecce-1f7c-59c5-9abe-4ef1f4894fee": {
+      "width": 184,
+      "height": 68
+    },
+    "92d03c1a-4433-526f-8fb2-b177bba9594d": {
+      "width": 184,
+      "height": 76
+    },
+    "e92bb58a-4690-5a44-8d8e-8c829db1f184": {
+      "width": 184,
+      "height": 76
+    },
+    "8dedb294-3c3a-58e2-92e0-40882b91d2a4": {
+      "width": 184,
+      "height": 76
+    },
+    "b1213775-a934-5ad2-926c-2af5a911af8d": {
+      "width": 184,
+      "height": 68
+    },
+    "ecd1bc8e-9782-5eb0-b502-c4252b04ac5e": {
+      "width": 184,
+      "height": 68
+    },
+    "a127e3d8-ddd0-5945-8760-b45aabda6ba2": {
+      "width": 184,
+      "height": 68
+    },
+    "586c68a5-42af-5694-8558-71400420b8cb": {
+      "width": 184,
+      "height": 68
+    },
+    "37845af4-3cde-50a8-9981-2112f87d7251": {
+      "width": 184,
+      "height": 68
+    },
+    "7179c2c8-7026-5d03-84a4-d9929af57b1d": {
+      "vertices": [
+        {
+          "x": 450,
+          "y": 1170
+        },
+        {
+          "x": 840,
+          "y": 1000
+        },
+        {
+          "x": 920,
+          "y": 920
+        }
+      ]
+    },
+    "a0cf7700-33af-5cae-8688-dab76d3d0329": {
+      "vertices": [
+        {
+          "x": 1680,
+          "y": 680
+        },
+        {
+          "x": 2215,
+          "y": 630
+        }
+      ]
+    },
+    "c364800a-e608-57df-95e3-91ecf9b21095": {
+      "vertices": [
+        {
+          "x": 1130,
+          "y": 1855
+        },
+        {
+          "x": 1240,
+          "y": 1680
+        }
+      ]
+    },
+    "ff613297-b8c7-5f03-8e7c-d401880628f8": {
+      "vertices": [
+        {
+          "x": 1440,
+          "y": 1320
+        },
+        {
+          "x": 1620,
+          "y": 1220
+        }
+      ]
+    },
+    "5791ce82-48e2-5de5-8fbe-7d99d67cbf4a": {
+      "vertices": [
+        {
+          "x": 1800,
+          "y": 1560
+        },
+        {
+          "x": 1800,
+          "y": 1520
+        },
+        {
+          "x": 1620,
+          "y": 1220
+        }
+      ]
+    },
+    "e2e22310-e0ea-5a0c-a362-e1380a4aa4c4": {
+      "vertices": [
+        {
+          "x": 1120,
+          "y": 1120
+        },
+        {
+          "x": 1200,
+          "y": 1120
+        },
+        {
+          "x": 1520,
+          "y": 1505
+        }
+      ]
+    },
+    "38a07120-9a33-5712-883c-40d9d9499e31": {
+      "vertices": [
+        {
+          "x": 1400,
+          "y": 1720
+        },
+        {
+          "x": 1435,
+          "y": 1590
+        }
+      ]
+    },
+    "9e95b3e1-236b-55f5-84f6-a719c001e910": {
+      "vertices": [
+        {
+          "x": 360,
+          "y": 610
+        }
+      ]
+    },
+    "84d5902a-428b-5b88-8d5f-a9c9b169de7e": {
+      "vertices": [
+        {
+          "x": 1880,
+          "y": 1200
+        },
+        {
+          "x": 1640,
+          "y": 1440
+        },
+        {
+          "x": 1520,
+          "y": 1505
+        }
+      ]
+    },
+    "d87391c6-b2a5-5d95-bb48-03e13bd8a44c": {
+      "vertices": [
+        {
+          "x": 2160,
+          "y": 1160
+        },
+        {
+          "x": 2300,
+          "y": 720
+        }
+      ]
+    }
+  },
+  "tool": "pistar.2.1.0",
+  "istar": "2.0",
+  "saveDate": "Wed, 25 Nov 2026 20:00:00 GMT",
+  "diagram": {
+    "name": "HPAS – Strategic Dependency (reviewed draft)",
+    "width": 4280,
+    "height": 3060
+  }
+}

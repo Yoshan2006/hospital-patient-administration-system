@@ -1,0 +1,44 @@
+Shape key:
+  Rounded rectangle = Goal (an outcome to achieve).
+  Rectangle = Resource (information or another item needed).
+  Hexagon = Task (work to carry out).
+  Cloud = Quality / soft goal (a desired characteristic).
+
+3. STRATEGIC RATIONALE (SR) MODEL – WHY AND HOW?
+This model keeps the same external dependencies but opens actor boundaries
+so that their internal goals, tasks, resources and qualities can be seen.
+A refinement link points from a supporting task or goal towards its parent
+goal. AND means all linked children are needed; OR represents an alternative
+way or outcome, not a BPMN execution sequence. Contribution links express
+how an element helps or hurts a quality. Needed-by links connect a resource
+to a task that requires it.
+
+Examples from the SR model:
+A. Consultant – Referral decision recorded
+   Review referral and clinical suitability + Record decision, reason and
+   identity -> Referral decision recorded (AND).
+   Both tasks contribute to completing the referral decision record.
+
+B. Consultant – Appropriate referral outcome selected
+   Accept referral / Reject referral / Request further information and
+   re-review / Redirect referral -> Appropriate referral outcome selected
+   (OR). The appropriate outcome depends on the clinical assessment.
+
+C. Medical secretaries – Referral documentation
+   Referral supporting documents -> Check expected information (Needed-by).
+   Check expected information -> Accurate records (Help contribution).
+   The documents support checking, and checking helps record accuracy.
+
+D. Consultant – Time for patient care
+   Record decision, reason and identity -> Time for patient care (Hurt).
+   This models a potential administrative workload trade-off; it does not
+   mean that clinical decisions should be left unrecorded.
+
+4. WHAT TO REMEMBER
+SD = external relationships and dependencies between actors.
+SR = those relationships plus the reasoning and responsibilities within actors.
+Both are goal models, not a chronological workflow. BPMN will show the order
+of activities, gateways and exceptions later.
+
+The two editable models preserve the previous reviewed design (17 actors,
+36 strategic dependencies each).
