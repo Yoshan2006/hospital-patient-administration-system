@@ -76,3 +76,99 @@ class TestSprint03PrincipalPathway(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
+
+
+class TestSprint03NegativeAndAuditCases(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.server, cls.store = start_server("127.0.0.1", 0)
+        cls.port = cls.server.server_address[1]
+        cls.thread = threading.Thread(target=cls.server.serve_forever, daemon=True)
+        cls.thread.start()
+        cls.base_url = f"http://127.0.0.1:{cls.port}"
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.server.shutdown()
+        cls.server.server_close()
+
+    def test_insurer_missing_authorisation_held(self):
+        wf = PrincipalFinanceWorkflow(self.base_url)
+        res = wf.process_principal_clearance(
+            {
+                "patient_id": "PAT-004",
+                "treatment_id": "TRT-104",
+                "funding_source": "INSURER_FUNDED",
+                "insurer_name": "Axa Health",
+                "authorisation_ref": None,
+                "approved_amount": None,
+                "amount": 300.0,
+            }
+        )
+        self.assertFalse(res["cleared"])
+        self.assertEqual(res["state"], "PENDING_FINANCIAL_RESOLUTION")
+        self.assertTrue(any(e.action == "INSURER_CLEARANCE_HELD" for e in wf.audit_trail))
+
+    def test_invalid_payment_channel_rejected_and_audited(self):
+        wf = PrincipalFinanceWorkflow(self.base_url)
+        res = wf.process_principal_clearance(
+            {
+                "patient_id": "PAT-005",
+                "treatment_id": "TRT-105",
+                "funding_source": "PATIENT_PAID",
+                "channel": "CASH_AT_DESK",
+                "amount": 90.0,
+            }
+        )
+        self.assertFalse(res["cleared"])
+        self.assertEqual(res["state"], "PENDING_FINANCIAL_RESOLUTION")
+        self.assertEqual(len(self.store.transactions_by_key), 0)
+        self.assertTrue(any(e.action == "PAYMENT_VALIDATION_FAILED" for e in wf.audit_trail))
+
+
+class TestSprint03NegativeAndAuditCases(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.server, cls.store = start_server("127.0.0.1", 0)
+        cls.port = cls.server.server_address[1]
+        cls.thread = threading.Thread(target=cls.server.serve_forever, daemon=True)
+        cls.thread.start()
+        cls.base_url = f"http://127.0.0.1:{cls.port}"
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.server.shutdown()
+        cls.server.server_close()
+
+    def test_insurer_missing_authorisation_held(self):
+        wf = PrincipalFinanceWorkflow(self.base_url)
+        res = wf.process_principal_clearance(
+            {
+                "patient_id": "PAT-004",
+                "treatment_id": "TRT-104",
+                "funding_source": "INSURER_FUNDED",
+                "insurer_name": "Axa Health",
+                "authorisation_ref": None,
+                "approved_amount": None,
+                "amount": 300.0,
+            }
+        )
+        self.assertFalse(res["cleared"])
+        self.assertEqual(res["state"], "PENDING_FINANCIAL_RESOLUTION")
+        self.assertTrue(any(e.action == "INSURER_CLEARANCE_HELD" for e in wf.audit_trail))
+
+    def test_invalid_payment_channel_rejected_and_audited(self):
+        wf = PrincipalFinanceWorkflow(self.base_url)
+        res = wf.process_principal_clearance(
+            {
+                "patient_id": "PAT-005",
+                "treatment_id": "TRT-105",
+                "funding_source": "PATIENT_PAID",
+                "channel": "CASH_AT_DESK",
+                "amount": 90.0,
+            }
+        )
+        self.assertFalse(res["cleared"])
+        self.assertEqual(res["state"], "PENDING_FINANCIAL_RESOLUTION")
+        self.assertEqual(len(self.store.transactions_by_key), 0)
+        self.assertTrue(any(e.action == "PAYMENT_VALIDATION_FAILED" for e in wf.audit_trail))
