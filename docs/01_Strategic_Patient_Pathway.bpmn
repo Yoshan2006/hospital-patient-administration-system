@@ -1,0 +1,452 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="P1_Defs" targetNamespace="https://hpas.example/coursework/bpmn" exporter="HPAS reviewed design V2">
+  <bpmn:process id="P1_Process" name="Strategic Patient Pathway" isExecutable="false">
+    <bpmn:documentation>Strategic overview (FR 1–6), not executable. Model 02 owns referral decisions; 03 manages new/follow-up bookings; 04 handles appointment changes; 05 manages treatment and calls 06; 08 handles every consultation letter independently. Model 07 is an independent support workflow at any stage. Pending outcomes are workstream boundaries, not patient discharge. Cross-model calls are design references, not deployed links.</bpmn:documentation>
+    <bpmn:laneSet id="P1_Lanes">
+      <bpmn:lane id="P1_Lane0" name="Referral and outpatient administration">
+        <bpmn:flowNodeRef>P1_start</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P1_ref</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P1_accepted</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P1_closed</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P1_appt</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P1_attend</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P1_dna</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P1_next</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P1_close2</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P1_booked</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P1_pend</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="P1_Lane1" name="Consultant / clinical team">
+        <bpmn:flowNodeRef>P1_consult</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P1_split</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P1_choice</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P1_follow</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P1_request</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P1_end</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="P1_Lane2" name="Treatment and finance teams">
+        <bpmn:flowNodeRef>P1_treat</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P1_treatout</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P1_treatpend</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="P1_Lane3" name="Correspondence and pathway support">
+        <bpmn:flowNodeRef>P1_letter</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P1_letterEnd</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="P1_start" name="Referral received">
+      <bpmn:outgoing>P1_F0</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:callActivity id="P1_ref" name="Referral and clinical review" calledElement="P2_Process">
+      <bpmn:documentation>Input: referral and documents. Output: accepted / rejected / redirected; clinical information requests stay open until reviewed. Design reference only: deploy and map variables after runtime implementation.</bpmn:documentation>
+      <bpmn:incoming>P1_F0</bpmn:incoming>
+      <bpmn:outgoing>P1_F1</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:exclusiveGateway id="P1_accepted" name="Accepted?" gatewayDirection="Diverging">
+      <bpmn:incoming>P1_F1</bpmn:incoming>
+      <bpmn:outgoing>P1_F2</bpmn:outgoing>
+      <bpmn:outgoing>P1_F3</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="P1_closed" name="Referral closed / redirected">
+      <bpmn:incoming>P1_F3</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:callActivity id="P1_appt" name="Appointment and scheduling" calledElement="P3_Process">
+      <bpmn:documentation>Input: accepted referral or authorised follow-up/rebooking request. Output: confirmed appointment, pending, escalated or blocked. Design reference only: deploy and map variables after runtime implementation.</bpmn:documentation>
+      <bpmn:incoming>P1_F2</bpmn:incoming>
+      <bpmn:incoming>P1_F7</bpmn:incoming>
+      <bpmn:incoming>P1_F16</bpmn:incoming>
+      <bpmn:outgoing>P1_F19</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:exclusiveGateway id="P1_attend" name="Patient attends?" gatewayDirection="Diverging">
+      <bpmn:documentation>No includes cancellation, decline and DNA. Model 04 records the specific event.</bpmn:documentation>
+      <bpmn:incoming>P1_F20</bpmn:incoming>
+      <bpmn:outgoing>P1_F4</bpmn:outgoing>
+      <bpmn:outgoing>P1_F5</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:callActivity id="P1_dna" name="Cancellation / DNA" calledElement="P4_Process">
+      <bpmn:documentation>Input: cancelled / declined / DNA or change request; output: authorised rebooking or other recorded outcome. Design reference only: deploy and map variables after runtime implementation.</bpmn:documentation>
+      <bpmn:incoming>P1_F5</bpmn:incoming>
+      <bpmn:outgoing>P1_F6</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:exclusiveGateway id="P1_next" name="Rebook?" gatewayDirection="Diverging">
+      <bpmn:incoming>P1_F6</bpmn:incoming>
+      <bpmn:outgoing>P1_F7</bpmn:outgoing>
+      <bpmn:outgoing>P1_F8</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="P1_close2" name="Pathway outcome recorded">
+      <bpmn:incoming>P1_F8</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:userTask id="P1_consult" name="Conduct consultation; provide CNS contact details">
+      <bpmn:documentation>Clinical assessment and treatment options are recorded once per consultation. CNS contact information is provided after the first appointment; model 05 consumes the existing consultation record.</bpmn:documentation>
+      <bpmn:incoming>P1_F4</bpmn:incoming>
+      <bpmn:outgoing>P1_F9</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:parallelGateway id="P1_split" name="" gatewayDirection="Diverging">
+      <bpmn:incoming>P1_F9</bpmn:incoming>
+      <bpmn:outgoing>P1_F10</bpmn:outgoing>
+      <bpmn:outgoing>P1_F11</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:exclusiveGateway id="P1_choice" name="Treatment pathway needed?" gatewayDirection="Diverging">
+      <bpmn:documentation>High-level pathway choice only; model 05 performs the authoritative consent and treatment-request checks.</bpmn:documentation>
+      <bpmn:incoming>P1_F10</bpmn:incoming>
+      <bpmn:outgoing>P1_F12</bpmn:outgoing>
+      <bpmn:outgoing>P1_F13</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:callActivity id="P1_treat" name="Treatment management (including finance)" calledElement="P5_Process">
+      <bpmn:documentation>Input: consultation record; output: no treatment, completed, stopped, or pending treatment/finance. Model 05 owns consent and treatment authorisation. Design reference only: deploy and map variables after runtime implementation.</bpmn:documentation>
+      <bpmn:incoming>P1_F12</bpmn:incoming>
+      <bpmn:outgoing>P1_V2F101</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:exclusiveGateway id="P1_follow" name="Follow-up needed?" gatewayDirection="Mixed">
+      <bpmn:incoming>P1_F13</bpmn:incoming>
+      <bpmn:incoming>P1_V2F102</bpmn:incoming>
+      <bpmn:outgoing>P1_F15</bpmn:outgoing>
+      <bpmn:outgoing>P1_F17</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="P1_request" name="Authorise follow-up request">
+      <bpmn:incoming>P1_F15</bpmn:incoming>
+      <bpmn:outgoing>P1_F16</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="P1_end" name="Care outcome recorded">
+      <bpmn:incoming>P1_F17</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:callActivity id="P1_letter" name="Clinic letters and monitoring" calledElement="P8_Process">
+      <bpmn:documentation>Input: consultation ID, appointment date and intended recipients. Letter workflow is independent of treatment and follow-up. Design reference only: deploy and map variables after runtime implementation.</bpmn:documentation>
+      <bpmn:incoming>P1_F11</bpmn:incoming>
+      <bpmn:outgoing>P1_F18</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:endEvent id="P1_letterEnd" name="Correspondence complete">
+      <bpmn:incoming>P1_F18</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:exclusiveGateway id="P1_booked" name="Booking confirmed?" gatewayDirection="Diverging">
+      <bpmn:incoming>P1_F19</bpmn:incoming>
+      <bpmn:outgoing>P1_F20</bpmn:outgoing>
+      <bpmn:outgoing>P1_F21</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="P1_pend" name="Booking pending / escalated">
+      <bpmn:documentation>This process segment ends with an open case; it does not discharge the patient.</bpmn:documentation>
+      <bpmn:incoming>P1_F21</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:exclusiveGateway id="P1_treatout" name="Treatment ready for next care decision?" gatewayDirection="Diverging">
+      <bpmn:documentation>No means treatment or financial resolution remains pending; do not close the patient pathway.</bpmn:documentation>
+      <bpmn:incoming>P1_V2F101</bpmn:incoming>
+      <bpmn:outgoing>P1_V2F102</bpmn:outgoing>
+      <bpmn:outgoing>P1_V2F103</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="P1_treatpend" name="Treatment pending / further action">
+      <bpmn:incoming>P1_V2F103</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="P1_F0" sourceRef="P1_start" targetRef="P1_ref"/>
+    <bpmn:sequenceFlow id="P1_F1" sourceRef="P1_ref" targetRef="P1_accepted"/>
+    <bpmn:sequenceFlow id="P1_F2" sourceRef="P1_accepted" targetRef="P1_appt" name="Yes"/>
+    <bpmn:sequenceFlow id="P1_F3" sourceRef="P1_accepted" targetRef="P1_closed" name="No"/>
+    <bpmn:sequenceFlow id="P1_F4" sourceRef="P1_attend" targetRef="P1_consult" name="Yes"/>
+    <bpmn:sequenceFlow id="P1_F5" sourceRef="P1_attend" targetRef="P1_dna" name="No"/>
+    <bpmn:sequenceFlow id="P1_F6" sourceRef="P1_dna" targetRef="P1_next"/>
+    <bpmn:sequenceFlow id="P1_F7" sourceRef="P1_next" targetRef="P1_appt" name="Yes"/>
+    <bpmn:sequenceFlow id="P1_F8" sourceRef="P1_next" targetRef="P1_close2" name="No"/>
+    <bpmn:sequenceFlow id="P1_F9" sourceRef="P1_consult" targetRef="P1_split"/>
+    <bpmn:sequenceFlow id="P1_F10" sourceRef="P1_split" targetRef="P1_choice"/>
+    <bpmn:sequenceFlow id="P1_F11" sourceRef="P1_split" targetRef="P1_letter"/>
+    <bpmn:sequenceFlow id="P1_F12" sourceRef="P1_choice" targetRef="P1_treat" name="Yes"/>
+    <bpmn:sequenceFlow id="P1_F13" sourceRef="P1_choice" targetRef="P1_follow" name="No"/>
+    <bpmn:sequenceFlow id="P1_F15" sourceRef="P1_follow" targetRef="P1_request" name="Yes"/>
+    <bpmn:sequenceFlow id="P1_F16" sourceRef="P1_request" targetRef="P1_appt"/>
+    <bpmn:sequenceFlow id="P1_F17" sourceRef="P1_follow" targetRef="P1_end" name="No"/>
+    <bpmn:sequenceFlow id="P1_F18" sourceRef="P1_letter" targetRef="P1_letterEnd"/>
+    <bpmn:sequenceFlow id="P1_F19" sourceRef="P1_appt" targetRef="P1_booked"/>
+    <bpmn:sequenceFlow id="P1_F20" sourceRef="P1_booked" targetRef="P1_attend" name="Yes"/>
+    <bpmn:sequenceFlow id="P1_F21" sourceRef="P1_booked" targetRef="P1_pend" name="No"/>
+    <bpmn:sequenceFlow id="P1_V2F101" sourceRef="P1_treat" targetRef="P1_treatout"/>
+    <bpmn:sequenceFlow id="P1_V2F102" sourceRef="P1_treatout" targetRef="P1_follow" name="Yes"/>
+    <bpmn:sequenceFlow id="P1_V2F103" sourceRef="P1_treatout" targetRef="P1_treatpend" name="No"/>
+  </bpmn:process>
+  <bpmn:collaboration id="P1_Collab">
+    <bpmn:participant id="P1_Hospital" name="Hospital / HPAS" processRef="P1_Process"/>
+  </bpmn:collaboration>
+  <bpmndi:BPMNDiagram id="P1_Diagram">
+    <bpmndi:BPMNPlane id="P1_Plane" bpmnElement="P1_Collab">
+      <bpmndi:BPMNShape id="P1_HospitalDI" bpmnElement="P1_Hospital" isHorizontal="true">
+        <dc:Bounds x="40" y="100" width="2520" height="1140"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P1_Lane0DI" bpmnElement="P1_Lane0" isHorizontal="true">
+        <dc:Bounds x="70" y="100" width="2490" height="320"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P1_Lane1DI" bpmnElement="P1_Lane1" isHorizontal="true">
+        <dc:Bounds x="70" y="420" width="2490" height="320"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P1_Lane2DI" bpmnElement="P1_Lane2" isHorizontal="true">
+        <dc:Bounds x="70" y="740" width="2490" height="320"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P1_Lane3DI" bpmnElement="P1_Lane3" isHorizontal="true">
+        <dc:Bounds x="70" y="1060" width="2490" height="180"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P1_startDI" bpmnElement="P1_start">
+        <dc:Bounds x="142.0" y="172.0" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="80" y="213.0" width="160" height="34"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P1_refDI" bpmnElement="P1_ref">
+        <dc:Bounds x="320.0" y="150.0" width="160" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P1_acceptedDI" bpmnElement="P1_accepted">
+        <dc:Bounds x="615.0" y="165.0" width="50" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="560" y="220.0" width="160" height="34"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P1_closedDI" bpmnElement="P1_closed">
+        <dc:Bounds x="862.0" y="312.0" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="800" y="353.0" width="160" height="34"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P1_apptDI" bpmnElement="P1_appt">
+        <dc:Bounds x="800.0" y="150.0" width="160" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P1_attendDI" bpmnElement="P1_attend">
+        <dc:Bounds x="1095.0" y="305.0" width="50.0" height="50.0"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1040.0" y="360.0" width="160" height="34"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P1_dnaDI" bpmnElement="P1_dna">
+        <dc:Bounds x="1520.0" y="150.0" width="160.0" height="80.0"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P1_nextDI" bpmnElement="P1_next">
+        <dc:Bounds x="1815.0" y="165.0" width="50.0" height="50.0"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1760.0" y="220.0" width="160" height="34"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P1_close2DI" bpmnElement="P1_close2">
+        <dc:Bounds x="2062.0" y="312.0" width="36.0" height="36.0"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2000.0" y="353.0" width="160" height="34"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P1_consultDI" bpmnElement="P1_consult">
+        <dc:Bounds x="1280.0" y="470.0" width="160" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P1_splitDI" bpmnElement="P1_split">
+        <dc:Bounds x="1575.0" y="485.0" width="50" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1520" y="540.0" width="160" height="34"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P1_choiceDI" bpmnElement="P1_choice">
+        <dc:Bounds x="1815.0" y="485.0" width="50" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1760" y="540.0" width="160" height="34"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P1_treatDI" bpmnElement="P1_treat">
+        <dc:Bounds x="1760.0" y="790.0" width="160" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P1_followDI" bpmnElement="P1_follow">
+        <dc:Bounds x="2055.0" y="485.0" width="50" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2000" y="540.0" width="160" height="34"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P1_requestDI" bpmnElement="P1_request">
+        <dc:Bounds x="2000.0" y="610.0" width="160" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P1_endDI" bpmnElement="P1_end">
+        <dc:Bounds x="2302.0" y="492.0" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2240" y="533.0" width="160" height="34"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P1_letterDI" bpmnElement="P1_letter">
+        <dc:Bounds x="1760.0" y="1110.0" width="160" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P1_letterEndDI" bpmnElement="P1_letterEnd">
+        <dc:Bounds x="2302.0" y="1132.0" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2240" y="1173.0" width="160" height="34"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P1_bookedDI" bpmnElement="P1_booked">
+        <dc:Bounds x="1095.0" y="165.0" width="50.0" height="50.0"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1040.0" y="220.0" width="160" height="34"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P1_pendDI" bpmnElement="P1_pend">
+        <dc:Bounds x="1342.0" y="312.0" width="36.0" height="36.0"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1280.0" y="353.0" width="160" height="34"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P1_treatoutDI" bpmnElement="P1_treatout" isMarkerVisible="true">
+        <dc:Bounds x="2055.0" y="805.0" width="50" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2000" y="860.0" width="160" height="34"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P1_treatpendDI" bpmnElement="P1_treatpend">
+        <dc:Bounds x="2302.0" y="952.0" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2240" y="993.0" width="160" height="34"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="P1_F15DI" bpmnElement="P1_F15">
+        <di:waypoint x="2080" y="535.0"/>
+        <di:waypoint x="2080" y="610.0"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2019.0" y="585.0" width="56" height="20"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P1_F20DI" bpmnElement="P1_F20">
+        <di:waypoint x="1120" y="215.0"/>
+        <di:waypoint x="1120" y="305.0"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1059.0" y="263.5" width="56" height="20"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P1_F0DI" bpmnElement="P1_F0">
+        <di:waypoint x="178.0" y="190"/>
+        <di:waypoint x="320.0" y="190"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P1_F1DI" bpmnElement="P1_F1">
+        <di:waypoint x="480.0" y="190"/>
+        <di:waypoint x="615.0" y="190"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P1_F2DI" bpmnElement="P1_F2">
+        <di:waypoint x="665.0" y="190"/>
+        <di:waypoint x="800.0" y="190"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="704.5" y="165.0" width="56" height="20"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P1_F6DI" bpmnElement="P1_F6">
+        <di:waypoint x="1680.0" y="190"/>
+        <di:waypoint x="1815.0" y="190"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P1_F9DI" bpmnElement="P1_F9">
+        <di:waypoint x="1440.0" y="510"/>
+        <di:waypoint x="1575.0" y="510"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P1_F10DI" bpmnElement="P1_F10">
+        <di:waypoint x="1625.0" y="510"/>
+        <di:waypoint x="1815.0" y="510"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P1_F13DI" bpmnElement="P1_F13">
+        <di:waypoint x="1865.0" y="510"/>
+        <di:waypoint x="2055.0" y="510"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1932.0" y="485.0" width="56" height="20"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P1_F17DI" bpmnElement="P1_F17">
+        <di:waypoint x="2105.0" y="510"/>
+        <di:waypoint x="2302.0" y="510"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2175.5" y="485.0" width="56" height="20"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P1_F19DI" bpmnElement="P1_F19">
+        <di:waypoint x="960.0" y="190"/>
+        <di:waypoint x="1095.0" y="190"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P1_V2F101DI" bpmnElement="P1_V2F101">
+        <di:waypoint x="1920.0" y="830"/>
+        <di:waypoint x="2055.0" y="830"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P1_F12DI" bpmnElement="P1_F12">
+        <di:waypoint x="1840" y="535.0"/>
+        <di:waypoint x="1840" y="790.0"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1779.0" y="652.5" width="56" height="20"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P1_V2F102DI" bpmnElement="P1_V2F102">
+        <di:waypoint x="2105.0" y="830"/>
+        <di:waypoint x="2180" y="830"/>
+        <di:waypoint x="2180" y="550"/>
+        <di:waypoint x="2080" y="550"/>
+        <di:waypoint x="2080" y="535.0"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2114.5" y="805.0" width="56" height="20"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P1_F3DI" bpmnElement="P1_F3">
+        <di:waypoint x="640" y="215.0"/>
+        <di:waypoint x="640" y="330"/>
+        <di:waypoint x="862.0" y="330"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="723.0" y="305.0" width="56" height="20"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P1_F8DI" bpmnElement="P1_F8">
+        <di:waypoint x="1865.0" y="190"/>
+        <di:waypoint x="2080" y="190"/>
+        <di:waypoint x="2080" y="312.0"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1944.5" y="165.0" width="56" height="20"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P1_F21DI" bpmnElement="P1_F21">
+        <di:waypoint x="1145.0" y="190"/>
+        <di:waypoint x="1360" y="190"/>
+        <di:waypoint x="1360" y="312.0"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1224.5" y="165.0" width="56" height="20"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P1_V2F103DI" bpmnElement="P1_V2F103">
+        <di:waypoint x="2080" y="855.0"/>
+        <di:waypoint x="2080" y="970"/>
+        <di:waypoint x="2302.0" y="970"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2163.0" y="945.0" width="56" height="20"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P1_F4DI" bpmnElement="P1_F4">
+        <di:waypoint x="1145.0" y="330"/>
+        <di:waypoint x="1260" y="330"/>
+        <di:waypoint x="1260" y="510"/>
+        <di:waypoint x="1280.0" y="510"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1174.5" y="305.0" width="56" height="20"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P1_F18DI" bpmnElement="P1_F18">
+        <di:waypoint x="1920.0" y="1150"/>
+        <di:waypoint x="2302.0" y="1150"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P1_F5DI" bpmnElement="P1_F5">
+        <di:waypoint x="1120" y="305.0"/>
+        <di:waypoint x="1120" y="290"/>
+        <di:waypoint x="1500" y="290"/>
+        <di:waypoint x="1500" y="190"/>
+        <di:waypoint x="1520.0" y="190"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1282.0" y="265.0" width="56" height="20"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P1_F11DI" bpmnElement="P1_F11">
+        <di:waypoint x="1600" y="535.0"/>
+        <di:waypoint x="1600" y="1150"/>
+        <di:waypoint x="1760.0" y="1150"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P1_F7DI" bpmnElement="P1_F7">
+        <di:waypoint x="1840" y="165.0"/>
+        <di:waypoint x="1840" y="130"/>
+        <di:waypoint x="880" y="130"/>
+        <di:waypoint x="880" y="150.0"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1332.0" y="105.0" width="56" height="20"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P1_F16DI" bpmnElement="P1_F16">
+        <di:waypoint x="2000.0" y="650"/>
+        <di:waypoint x="980" y="650"/>
+        <di:waypoint x="980" y="190"/>
+        <di:waypoint x="960.0" y="190"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

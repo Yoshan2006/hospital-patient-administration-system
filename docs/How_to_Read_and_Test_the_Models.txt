@@ -1,0 +1,84 @@
+HPAS — BPMN MODELS V2
+Group 6 | UFCFAF-30-3 | Reviewed design draft | 26 November 2026
+
+PURPOSE AND SCOPE
+These eight editable BPMN 2.0 design models update the previous HPAS BPMN package using the original Hospital Patient Referral, Treatment and Administration System case study, the Updated Master Specification (25 November 2026), and the client feedback incorporated in that specification. One strategic and seven operational models are a proposed design split, not an assessment-mandated number of diagrams. Client sign-off is not yet established. Use fictional records only.
+
+HOW TO READ AND TEST
+1. Extract all files to one folder. Open each .bpmn in Camunda Desktop Modeler. Start with 01.
+2. Fit the diagram to the window and zoom into the relevant lane. Select a task or gateway and open its Documentation property for notes.
+3. Thin circle = start; thick circle = end; rounded rectangle = task; person icon = user task; gear = automated service; double-bordered task = call activity; X diamond = exclusive decision; + diamond = parallel branches; solid arrow = sequence flow; dashed arrow = message flow between independent participants. Lanes identify responsibilities. Unlike iStar, arrows follow the direction of work or communication.
+4. For design testing use a compatible Token Simulation plugin in Camunda Modeler. Enable simulation, select the outgoing route at each exclusive gateway and start the selected start event. Reset between scenarios. In a parallel split, both branches run; the matching join in model 03 waits for exactly one outcome from each branch. In models 03, 05, 07 and 08, choose the appropriate start event for the scenario rather than starting all of them at once. Complete or simulate user/receive tasks where the plugin allows.
+5. A call activity identifies a separate model. The calledElement references are set to the intended process IDs. In design simulation, treat these as a hand-off and test the target model separately if the plugin cannot enter it. Actual cross-file execution requires deployment and input/output variable mappings.
+6. Compare the outcomes below to what the simulation shows. Record the actual result and a screenshot only after you have run the case yourself. These are design-path tests, not an executable hospital system test.
+
+MODEL LIST, RELATIONSHIPS AND EXAMPLE SCENARIOS
+
+01 — Strategic Patient Pathway
+Purpose: high-level referral, consultation, treatment, follow-up and correspondence pathway. Model 02 determines the referral outcome; 03 arranges appointments; 04 handles missed/cancelled appointments; 05 and 06 handle treatment and finance; 08 starts after every consultation. Model 07 supports enquiries at any stage. The letter branch runs independently of the clinical care branch.
+Example tests:
+- Accepted? No -> Referral closed / redirected; no booking.
+- Accepted? Yes -> Booking confirmed? No -> Booking pending / escalated; no consultation.
+- Accepted? Yes -> Booking confirmed? Yes -> Patient attends? Yes -> Treatment pathway needed? No -> Follow-up needed? No. Expect Care outcome recorded AND Correspondence complete on the parallel branch.
+- Treatment pathway needed? Yes -> Treatment ready for next care decision? No. Expect Treatment pending / further action (not patient discharge); letter work remains independent.
+
+02 — Referral and Clinical Review (FR 1.1–1.5, including FR 1.2a)
+Purpose: referral record and patient matching, checking and classifying supporting documents, administrative information requests and authorised Consultant clinical decisions. Only accepted new referrals lead to model 03. Consultant requests for more information use a separate waiting path and return to review only after information is received and checked.
+Example tests:
+- Missing information? No -> Clinical decision? Accept -> Accepted? Yes -> Booking request ready.
+- Clinical decision? Reject or Redirect -> Accepted? No -> Rejection / redirect recorded; no booking request.
+- Clinical decision? More info -> record clinical request -> request information -> wait for requested clinical information -> check and link documents -> clinical review again. After receipt, simulate Accept and Accepted? Yes. Before receipt, the referral must remain outstanding; do not treat the receive task as actual receipt of data in a software test.
+- Missing information? Yes -> Additional information received? No / unavailable -> Consultant reviews available checked information; administrative staff do not decide suitability.
+
+03 — Appointment and Scheduling (FR 2.1–2.4a)
+Purpose: authorised booking requests from 02, follow-up requests from 01 and rebooking from 04; scheduling API search, slot selection, confirmation and reconciliation. Patient communication branches run in parallel. A separate monitoring entry reviews open referrals and flags urgent, approaching or overdue cases. Booking permission, patient matching, requested timeframe and external references are retained.
+Example tests:
+- Authorised? No -> Booking blocked.
+- Authorised? Yes -> Search outcome? None in time -> pathway review -> Referred for pathway action. No out-of-timeframe booking.
+- Search outcome? Suitable -> Booking outcome? Unavailable / uncertain -> Booking found? Unknown -> Pending reconciliation; team notified. No new booking or letter.
+- Suitable -> Confirmed -> Request accepted? Yes; Within two weeks? Yes -> Contact outcome? Reached. Expect both branches to finish, then Booking and notification statuses recorded.
+- Suitable -> Confirmed -> Request accepted? No -> Resolve failure -> Retry now? No; on the independent phone branch choose Within two weeks? Yes -> Reached. Expect pending dispatch recorded AND telephone attempt, then the notification join. The booking remains confirmed.
+- Suitable -> Confirmed -> Within two weeks? No; letter accepted. Expect both branches to merge, with no phone task.
+- Use Waiting-time review due start -> Urgent / approaching / overdue? Yes -> Flag and review case -> Monitoring outcome recorded. No -> monitoring ends without flagging.
+
+04 — Cancellation and DNA (FR 2.5, FR 4.6)
+Purpose: distinguishes cancellations, declined appointments, rescheduling and Did Not Attend. Verifies booking authority, records the event and appointment status, requires authorised clinical decisions where needed, and sends paid changes to model 06. Creates authorised rebooking request for model 03 where appropriate.
+Example tests:
+- Authorised? No -> Unauthorised change blocked.
+- Authorised? Yes -> New clinical decision required? Yes -> clinical review and recorded decision -> Paid appointment affected? Yes -> Finance review -> Rebooking agreed? Yes -> Create authorised rebooking request -> Inform referrer? No -> Outcome recorded. Finance approval is not clinical authorisation.
+- New clinical decision required? No is only for an administrative or already-authorised next action; not permission to discharge or decide treatment.
+
+05 — Treatment Management (FR 3.1–3.4, FR 4.1–4.5)
+Purpose: consume consultation assessment, record consent and complete authorised treatment request; verify funding via model 06 before confirming treatment where needed; coordinate internal/external resources, cycles and clinical review. Initial booking and formal treatment modification are distinct routes. Preserve completed cycles and existing appointment references. Urgent postponement is followed by formal clinical authorisation. A standalone change updates the existing pathway rather than starting a second treatment-delivery instance.
+Example tests:
+- Patient agrees? No -> No treatment request.
+- Patient agrees? Yes -> Complete / authorised? Yes -> Cleared or authorised exception? No -> Pending financial resolution; no confirmed treatment schedule.
+- Complete / authorised? Yes -> Cleared? Yes -> Resources available? Yes -> Schedule confirmed? Yes -> Deliver next outstanding cycle -> Further cycles? No -> Treatment outcome recorded.
+- Use Existing treatment change requested start -> Urgent postponement? Yes -> formal modification -> Financial impact? Yes -> finance adjustment -> Revised clearance valid? Yes -> Availability confirmed? Yes -> Revised bookings confirmed? Yes -> Part of active delivery workflow? No -> Change recorded; existing pathway updated. No initial booking or treatment-cycle delivery should occur on this standalone path.
+- In active delivery after a cycle, choose Further cycles? Yes -> Review / blood test required? Yes -> Clinical decision? Delay / change -> Urgent postponement? No -> formal modification -> Financial impact? No -> Revised clearance valid? Yes -> Availability confirmed? Yes -> Revised bookings confirmed? Yes -> Part of active delivery workflow? Yes -> Authorised to continue? No -> Treatment pending clinical action.
+- Unconfirmed initial or revised booking -> pending/reconcile/retry; never duplicate a previously confirmed appointment.
+
+06 — Finance and Payment (FR 4.1–4.6)
+Purpose: initial funding, secure payments, verified financial clearance, exception and reconciliation handling, urgent clinical override, and finance-authorised retain/transfer/refund. Model 05 calls this model for funding/adjustments; model 04 calls it for paid appointment changes.
+Example tests:
+- Request type? Initial funding -> Funding outcome? Hospital-funded -> Financial clearance recorded.
+- Patient payment -> Payment outcome? Uncertain / duplicate -> Original outcome verified? Unknown / duplicate unresolved -> Urgent clinical exception requested? No -> Pending financial resolution. Do not re-charge or mark paid.
+- Funding / exemption -> Approval or arrangement recorded? No -> Urgent clinical exception requested? Yes -> Urgent treatment authorised? Yes -> Clinical exception recorded and referred to Finance.
+- Request type? Change / refund -> Finance decision? Approved refund -> Refund confirmed? No / uncertain -> Verified refund outcome? Unknown -> Refund pending resolution. Must not reach verified adjustment.
+- Same refund path but Verified refund outcome? Not refunded -> Retry authorised and safe? Yes -> Refund confirmed? Yes -> Verified adjustment recorded. Retry is a Finance decision only after reconciliation.
+
+07 — Patient Enquiries and Call Handling (FR 5.1–5.3)
+Purpose: record, prioritise, classify and route administrative, financial and clinical enquiries, including direct CNS enquiries. CNS Administrative Support can assist non-clinical coordination without delaying urgent clinical referral or giving medical advice. Track owner, response and resolution.
+Example tests:
+- Enquiry category? Financial -> Can answer using authorised financial information? No -> Finance reviews -> Resolved? Yes -> Enquiry resolved.
+- Enquiry category? Clinical -> Urgent clinical concern? Yes -> alert clinical team immediately -> qualified clinical response -> CNS administrative follow-up needed? Yes -> administrative coordination -> Resolved? Yes. No call-handler diagnosis or clinical advice.
+- Resolved? No -> follow up with responsible team -> review resolution again.
+
+08 — Clinic Letters and Pathway Monitoring (FR 6.1–6.5)
+Purpose: every consultation produces a linked clinic letter. Record preparation, typing queue/assignment/completion, Consultant approval, administrative checking, approved distribution and timestamps. Clinical corrections invalidate the earlier approval. Monitoring operates independently per outstanding letter, measured from the appointment date, and records delay reasons, reminders and escalation history.
+Example tests:
+- Typing required? Yes -> queue/assign/type -> Approved? No -> correct and return for approval -> Approved? Yes -> Suspected clinical error? No -> Distribution confirmed? Yes -> Letter sent.
+- Suspected clinical error? Yes -> Consultant correction and renewed approval; secretary cannot change clinical meaning.
+- Use Outstanding letter review due start -> Outstanding over 7 days? Yes -> Clinical work outstanding and reminder due? Yes -> weekly reminder -> Still outstanding >1 month; not escalated? Yes -> Admin Manager -> Still outstanding >3 months; not escalated? Yes -> higher management -> Monitoring review recorded.
+- Outstanding over 7 days? No -> No action due. No unnecessary reminders.
+- If clinical work complete but administrative dispatch pending, use reminder gateway No, route the administrative delay, and recheck live status before escalation. Monitoring starts are design entries; the actual scheduling trigger, status recheck and deduplication must be implemented later

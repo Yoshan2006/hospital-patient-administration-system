@@ -1,0 +1,489 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="P2_Defs" targetNamespace="https://hpas.example/coursework/bpmn" exporter="HPAS reviewed design V2">
+  <bpmn:message id="P2_sMessage" name="Referral and documents"/>
+  <bpmn:process id="P2_Process" name="Referral and Clinical Review" isExecutable="false">
+    <bpmn:documentation>FR 1.1–1.5. Additional documents can be classified as Other / Unclassified. Staff do not make clinical decisions. Missing information can be requested and available documents forwarded for clinical review; consultant decides suitability. Design model only; no runtime implementation or client approval implied.</bpmn:documentation>
+    <bpmn:laneSet id="P2_Lanes">
+      <bpmn:lane id="P2_Lane0" name="Medical Secretaries">
+        <bpmn:flowNodeRef>P2_s</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P2_log</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P2_check</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P2_missing</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P2_ask</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P2_wait</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P2_available</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P2_clinicalAsk</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P2_clinicalWait</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P2_newcheck</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="P2_Lane1" name="Consultant">
+        <bpmn:flowNodeRef>P2_review</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P2_decision</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P2_accept</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P2_reject</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P2_redirect</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P2_more</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="P2_Lane2" name="HPAS">
+        <bpmn:flowNodeRef>P2_recordmore</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P2_record</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P2_outcome</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P2_handoff</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P2_endA</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P2_endR</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="P2_s" name="Referral received">
+      <bpmn:outgoing>P2_F0</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="P2_sMessageDef" messageRef="P2_sMessage"/>
+    </bpmn:startEvent>
+    <bpmn:userTask id="P2_log" name="Record referral; verify patient identity">
+      <bpmn:documentation>FR 1.1, NFR 3: link patient and referring organisation, generate unique referral reference; uncertain matches require review before progression.</bpmn:documentation>
+      <bpmn:incoming>P2_F0</bpmn:incoming>
+      <bpmn:outgoing>P2_F1</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="P2_check" name="Check and classify documents">
+      <bpmn:documentation>FR 1.2/1.2a: check expected records, allow Other/Unclassified, explain rejected file; formats TBD. No clinical suitability judgement by secretaries.</bpmn:documentation>
+      <bpmn:incoming>P2_F1</bpmn:incoming>
+      <bpmn:incoming>P2_F21</bpmn:incoming>
+      <bpmn:outgoing>P2_F2</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="P2_missing" name="Missing information?" gatewayDirection="Diverging">
+      <bpmn:incoming>P2_F2</bpmn:incoming>
+      <bpmn:outgoing>P2_F3</bpmn:outgoing>
+      <bpmn:outgoing>P2_F4</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sendTask id="P2_ask" name="Request missing information">
+      <bpmn:incoming>P2_F3</bpmn:incoming>
+      <bpmn:outgoing>P2_F5</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:userTask id="P2_wait" name="Record administrative response / missing items">
+      <bpmn:incoming>P2_F5</bpmn:incoming>
+      <bpmn:outgoing>P2_F20</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="P2_review" name="Authorised Consultant reviews referral">
+      <bpmn:documentation>FR 1.3–1.5: authenticated Consultant only; no administrative acceptance. Record decision, reason, clinician and timestamp.</bpmn:documentation>
+      <bpmn:incoming>P2_F4</bpmn:incoming>
+      <bpmn:incoming>P2_F22</bpmn:incoming>
+      <bpmn:incoming>P2_V2F104</bpmn:incoming>
+      <bpmn:outgoing>P2_F6</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="P2_decision" name="Clinical decision?" gatewayDirection="Diverging">
+      <bpmn:incoming>P2_F6</bpmn:incoming>
+      <bpmn:outgoing>P2_F7</bpmn:outgoing>
+      <bpmn:outgoing>P2_F8</bpmn:outgoing>
+      <bpmn:outgoing>P2_F9</bpmn:outgoing>
+      <bpmn:outgoing>P2_F10</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="P2_accept" name="Accept and specify booking request">
+      <bpmn:incoming>P2_F7</bpmn:incoming>
+      <bpmn:outgoing>P2_F13</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="P2_reject" name="Reject referral">
+      <bpmn:incoming>P2_F8</bpmn:incoming>
+      <bpmn:outgoing>P2_F14</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="P2_redirect" name="Redirect to specialist service">
+      <bpmn:incoming>P2_F9</bpmn:incoming>
+      <bpmn:outgoing>P2_F15</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="P2_more" name="Specify further clinical information needed">
+      <bpmn:documentation>Consultant records reason and identity before additional information is requested.</bpmn:documentation>
+      <bpmn:incoming>P2_F10</bpmn:incoming>
+      <bpmn:outgoing>P2_F11</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:task id="P2_recordmore" name="Record clinical request, reason and clinician">
+      <bpmn:incoming>P2_F11</bpmn:incoming>
+      <bpmn:outgoing>P2_V2F101</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="P2_record" name="Record decision, reason, clinician and time">
+      <bpmn:incoming>P2_F13</bpmn:incoming>
+      <bpmn:incoming>P2_F14</bpmn:incoming>
+      <bpmn:incoming>P2_F15</bpmn:incoming>
+      <bpmn:outgoing>P2_F16</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="P2_outcome" name="Accepted?" gatewayDirection="Diverging">
+      <bpmn:incoming>P2_F16</bpmn:incoming>
+      <bpmn:outgoing>P2_F17</bpmn:outgoing>
+      <bpmn:outgoing>P2_F18</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="P2_handoff" name="Create outpatient booking request">
+      <bpmn:incoming>P2_F17</bpmn:incoming>
+      <bpmn:outgoing>P2_F19</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="P2_endA" name="Booking request ready">
+      <bpmn:incoming>P2_F19</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:endEvent id="P2_endR" name="Rejection / redirect recorded">
+      <bpmn:incoming>P2_F18</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:exclusiveGateway id="P2_available" name="Additional information received?" gatewayDirection="Diverging">
+      <bpmn:documentation>Available documents may be forwarded for clinical review even if administrative information remains missing. Do not apply this shortcut to a Consultant request for further information.</bpmn:documentation>
+      <bpmn:incoming>P2_F20</bpmn:incoming>
+      <bpmn:outgoing>P2_F21</bpmn:outgoing>
+      <bpmn:outgoing>P2_F22</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sendTask id="P2_clinicalAsk" name="Request clinical information">
+      <bpmn:incoming>P2_V2F101</bpmn:incoming>
+      <bpmn:outgoing>P2_V2F102</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:receiveTask id="P2_clinicalWait" name="Wait for requested clinical information">
+      <bpmn:documentation>Wait for new information from referring organisation; keep referral outstanding. No booking authorisation while waiting. No response deadline assumed.</bpmn:documentation>
+      <bpmn:incoming>P2_V2F102</bpmn:incoming>
+      <bpmn:outgoing>P2_V2F103</bpmn:outgoing>
+    </bpmn:receiveTask>
+    <bpmn:userTask id="P2_newcheck" name="Check and link new documents">
+      <bpmn:incoming>P2_V2F103</bpmn:incoming>
+      <bpmn:outgoing>P2_V2F104</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:sequenceFlow id="P2_F0" sourceRef="P2_s" targetRef="P2_log"/>
+    <bpmn:sequenceFlow id="P2_F1" sourceRef="P2_log" targetRef="P2_check"/>
+    <bpmn:sequenceFlow id="P2_F2" sourceRef="P2_check" targetRef="P2_missing"/>
+    <bpmn:sequenceFlow id="P2_F3" sourceRef="P2_missing" targetRef="P2_ask" name="Yes"/>
+    <bpmn:sequenceFlow id="P2_F4" sourceRef="P2_missing" targetRef="P2_review" name="No"/>
+    <bpmn:sequenceFlow id="P2_F5" sourceRef="P2_ask" targetRef="P2_wait"/>
+    <bpmn:sequenceFlow id="P2_F6" sourceRef="P2_review" targetRef="P2_decision"/>
+    <bpmn:sequenceFlow id="P2_F7" sourceRef="P2_decision" targetRef="P2_accept" name="Accept"/>
+    <bpmn:sequenceFlow id="P2_F8" sourceRef="P2_decision" targetRef="P2_reject" name="Reject"/>
+    <bpmn:sequenceFlow id="P2_F9" sourceRef="P2_decision" targetRef="P2_redirect" name="Redirect"/>
+    <bpmn:sequenceFlow id="P2_F10" sourceRef="P2_decision" targetRef="P2_more" name="More info"/>
+    <bpmn:sequenceFlow id="P2_F11" sourceRef="P2_more" targetRef="P2_recordmore"/>
+    <bpmn:sequenceFlow id="P2_F13" sourceRef="P2_accept" targetRef="P2_record"/>
+    <bpmn:sequenceFlow id="P2_F14" sourceRef="P2_reject" targetRef="P2_record"/>
+    <bpmn:sequenceFlow id="P2_F15" sourceRef="P2_redirect" targetRef="P2_record"/>
+    <bpmn:sequenceFlow id="P2_F16" sourceRef="P2_record" targetRef="P2_outcome"/>
+    <bpmn:sequenceFlow id="P2_F17" sourceRef="P2_outcome" targetRef="P2_handoff" name="Yes"/>
+    <bpmn:sequenceFlow id="P2_F18" sourceRef="P2_outcome" targetRef="P2_endR" name="No"/>
+    <bpmn:sequenceFlow id="P2_F19" sourceRef="P2_handoff" targetRef="P2_endA"/>
+    <bpmn:sequenceFlow id="P2_F20" sourceRef="P2_wait" targetRef="P2_available"/>
+    <bpmn:sequenceFlow id="P2_F21" sourceRef="P2_available" targetRef="P2_check" name="Yes"/>
+    <bpmn:sequenceFlow id="P2_F22" sourceRef="P2_available" targetRef="P2_review" name="No / unavailable"/>
+    <bpmn:sequenceFlow id="P2_V2F101" sourceRef="P2_recordmore" targetRef="P2_clinicalAsk"/>
+    <bpmn:sequenceFlow id="P2_V2F102" sourceRef="P2_clinicalAsk" targetRef="P2_clinicalWait"/>
+    <bpmn:sequenceFlow id="P2_V2F103" sourceRef="P2_clinicalWait" targetRef="P2_newcheck"/>
+    <bpmn:sequenceFlow id="P2_V2F104" sourceRef="P2_newcheck" targetRef="P2_review"/>
+  </bpmn:process>
+  <bpmn:collaboration id="P2_Collab">
+    <bpmn:participant id="P2_Hospital" name="Hospital / HPAS" processRef="P2_Process"/>
+    <bpmn:participant id="P2_gp" name="Referring GP / hospital"/>
+    <bpmn:messageFlow id="P2_M0" name="Referral and documents" sourceRef="P2_gp" targetRef="P2_s"/>
+    <bpmn:messageFlow id="P2_M1" name="Missing information request" sourceRef="P2_ask" targetRef="P2_gp"/>
+    <bpmn:messageFlow id="P2_M2" name="Additional documents" sourceRef="P2_gp" targetRef="P2_wait"/>
+    <bpmn:messageFlow id="P2_M3" name="Further information request" sourceRef="P2_clinicalAsk" targetRef="P2_gp"/>
+    <bpmn:messageFlow id="P2_V2M1" name="Requested clinical information" sourceRef="P2_gp" targetRef="P2_clinicalWait"/>
+  </bpmn:collaboration>
+  <bpmndi:BPMNDiagram id="P2_Diagram">
+    <bpmndi:BPMNPlane id="P2_Plane" bpmnElement="P2_Collab">
+      <bpmndi:BPMNShape id="P2_HospitalDI" bpmnElement="P2_Hospital" isHorizontal="true">
+        <dc:Bounds x="40.0" y="100.0" width="3000.0" height="960.0"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P2_Lane0DI" bpmnElement="P2_Lane0" isHorizontal="true">
+        <dc:Bounds x="70.0" y="100.0" width="2970.0" height="320.0"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P2_Lane1DI" bpmnElement="P2_Lane1" isHorizontal="true">
+        <dc:Bounds x="70.0" y="420.0" width="2970.0" height="320.0"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P2_Lane2DI" bpmnElement="P2_Lane2" isHorizontal="true">
+        <dc:Bounds x="70.0" y="740.0" width="2970.0" height="320.0"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P2_sDI" bpmnElement="P2_s">
+        <dc:Bounds x="142.0" y="172.0" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="80" y="213.0" width="160" height="34"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P2_logDI" bpmnElement="P2_log">
+        <dc:Bounds x="320.0" y="150.0" width="160" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P2_checkDI" bpmnElement="P2_check">
+        <dc:Bounds x="560.0" y="150.0" width="160" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P2_missingDI" bpmnElement="P2_missing">
+        <dc:Bounds x="855.0" y="165.0" width="50" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="800" y="220.0" width="160" height="34"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P2_askDI" bpmnElement="P2_ask">
+        <dc:Bounds x="1040.0" y="290.0" width="160" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P2_waitDI" bpmnElement="P2_wait">
+        <dc:Bounds x="1280.0" y="290.0" width="160" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P2_reviewDI" bpmnElement="P2_review">
+        <dc:Bounds x="1040.0" y="470.0" width="160" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P2_decisionDI" bpmnElement="P2_decision">
+        <dc:Bounds x="1335.0" y="485.0" width="50" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1280" y="540.0" width="160" height="34"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P2_acceptDI" bpmnElement="P2_accept">
+        <dc:Bounds x="1520.0" y="470.0" width="160" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P2_rejectDI" bpmnElement="P2_reject">
+        <dc:Bounds x="1520.0" y="610.0" width="160" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P2_redirectDI" bpmnElement="P2_redirect">
+        <dc:Bounds x="1760.0" y="610.0" width="160" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P2_moreDI" bpmnElement="P2_more">
+        <dc:Bounds x="1280.0" y="610.0" width="160" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P2_recordmoreDI" bpmnElement="P2_recordmore">
+        <dc:Bounds x="1040.0" y="790.0" width="160" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P2_recordDI" bpmnElement="P2_record">
+        <dc:Bounds x="1760.0" y="790.0" width="160" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P2_outcomeDI" bpmnElement="P2_outcome">
+        <dc:Bounds x="2055.0" y="805.0" width="50" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2000" y="860.0" width="160" height="34"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P2_handoffDI" bpmnElement="P2_handoff">
+        <dc:Bounds x="2240.0" y="790.0" width="160" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P2_endADI" bpmnElement="P2_endA">
+        <dc:Bounds x="2782.0" y="812.0" width="36.0" height="36.0"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2720.0" y="853.0" width="160" height="34"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P2_endRDI" bpmnElement="P2_endR">
+        <dc:Bounds x="2062.0" y="952.0" width="36.0" height="36.0"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2000.0" y="993.0" width="160" height="34"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P2_availableDI" bpmnElement="P2_available">
+        <dc:Bounds x="1575.0" y="305.0" width="50" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1520" y="360.0" width="160" height="34"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P2_gpDI" bpmnElement="P2_gp" isHorizontal="true">
+        <dc:Bounds x="100.0" y="1140.0" width="200.0" height="70.0"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P2_clinicalAskDI" bpmnElement="P2_clinicalAsk">
+        <dc:Bounds x="1760.0" y="290.0" width="160" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P2_clinicalWaitDI" bpmnElement="P2_clinicalWait">
+        <dc:Bounds x="2000.0" y="290.0" width="160" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P2_newcheckDI" bpmnElement="P2_newcheck">
+        <dc:Bounds x="2240.0" y="290.0" width="160" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="P2_F10DI" bpmnElement="P2_F10">
+        <di:waypoint x="1360" y="535.0"/>
+        <di:waypoint x="1360" y="610.0"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1287.2" y="585.0" width="67.80000000000001" height="20"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P2_F18DI" bpmnElement="P2_F18">
+        <di:waypoint x="2080" y="855.0"/>
+        <di:waypoint x="2080" y="952.0"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2019.0" y="908.05" width="56" height="20"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P2_F15DI" bpmnElement="P2_F15">
+        <di:waypoint x="1840" y="690.0"/>
+        <di:waypoint x="1840" y="790.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P2_F0DI" bpmnElement="P2_F0">
+        <di:waypoint x="178.0" y="190"/>
+        <di:waypoint x="320.0" y="190"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P2_F1DI" bpmnElement="P2_F1">
+        <di:waypoint x="480.0" y="190"/>
+        <di:waypoint x="560.0" y="190"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P2_F2DI" bpmnElement="P2_F2">
+        <di:waypoint x="720.0" y="190"/>
+        <di:waypoint x="855.0" y="190"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P2_F5DI" bpmnElement="P2_F5">
+        <di:waypoint x="1200.0" y="330"/>
+        <di:waypoint x="1280.0" y="330"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P2_F6DI" bpmnElement="P2_F6">
+        <di:waypoint x="1200.0" y="510"/>
+        <di:waypoint x="1335.0" y="510"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P2_F7DI" bpmnElement="P2_F7">
+        <di:waypoint x="1385.0" y="510"/>
+        <di:waypoint x="1520.0" y="510"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1424.5" y="485.0" width="56" height="20"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P2_F16DI" bpmnElement="P2_F16">
+        <di:waypoint x="1920.0" y="830"/>
+        <di:waypoint x="2055.0" y="830"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P2_F17DI" bpmnElement="P2_F17">
+        <di:waypoint x="2105.0" y="830"/>
+        <di:waypoint x="2240.0" y="830"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2144.5" y="805.0" width="56" height="20"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P2_F20DI" bpmnElement="P2_F20">
+        <di:waypoint x="1440.0" y="330"/>
+        <di:waypoint x="1575.0" y="330"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P2_V2F102DI" bpmnElement="P2_V2F102">
+        <di:waypoint x="1920.0" y="330"/>
+        <di:waypoint x="2000.0" y="330"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P2_V2F103DI" bpmnElement="P2_V2F103">
+        <di:waypoint x="2160.0" y="330"/>
+        <di:waypoint x="2240.0" y="330"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P2_F3DI" bpmnElement="P2_F3">
+        <di:waypoint x="905.0" y="190"/>
+        <di:waypoint x="1020" y="190"/>
+        <di:waypoint x="1020" y="330"/>
+        <di:waypoint x="1040.0" y="330"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="934.5" y="165.0" width="56" height="20"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P2_F8DI" bpmnElement="P2_F8">
+        <di:waypoint x="1360" y="535.0"/>
+        <di:waypoint x="1360" y="550"/>
+        <di:waypoint x="1500" y="550"/>
+        <di:waypoint x="1500" y="650"/>
+        <di:waypoint x="1520.0" y="650"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1444.0" y="525.0" width="56" height="20"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P2_F11DI" bpmnElement="P2_F11">
+        <di:waypoint x="1280.0" y="650"/>
+        <di:waypoint x="1220" y="650"/>
+        <di:waypoint x="1220" y="830"/>
+        <di:waypoint x="1200.0" y="830"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P2_F14DI" bpmnElement="P2_F14">
+        <di:waypoint x="1680.0" y="650"/>
+        <di:waypoint x="1740" y="650"/>
+        <di:waypoint x="1740" y="830"/>
+        <di:waypoint x="1760.0" y="830"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P2_F19DI" bpmnElement="P2_F19">
+        <di:waypoint x="2400.0" y="830"/>
+        <di:waypoint x="2782.0" y="830"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P2_F4DI" bpmnElement="P2_F4">
+        <di:waypoint x="880" y="215.0"/>
+        <di:waypoint x="880" y="510"/>
+        <di:waypoint x="1040.0" y="510"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="932.0" y="485.0" width="56" height="20"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P2_F13DI" bpmnElement="P2_F13">
+        <di:waypoint x="1680.0" y="510"/>
+        <di:waypoint x="1720" y="510"/>
+        <di:waypoint x="1720" y="830"/>
+        <di:waypoint x="1760.0" y="830"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P2_F9DI" bpmnElement="P2_F9">
+        <di:waypoint x="1385.0" y="510"/>
+        <di:waypoint x="1400" y="510"/>
+        <di:waypoint x="1400" y="590"/>
+        <di:waypoint x="1840" y="590"/>
+        <di:waypoint x="1840" y="610.0"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1589.2" y="565.0" width="61.6" height="20"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P2_F22DI" bpmnElement="P2_F22">
+        <di:waypoint x="1600" y="355.0"/>
+        <di:waypoint x="1600" y="450"/>
+        <di:waypoint x="1120" y="450"/>
+        <di:waypoint x="1120" y="470.0"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1304.4" y="425.0" width="111.2" height="20"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P2_F21DI" bpmnElement="P2_F21">
+        <di:waypoint x="1600" y="305.0"/>
+        <di:waypoint x="1600" y="250"/>
+        <di:waypoint x="640" y="250"/>
+        <di:waypoint x="640" y="230.0"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1092.0" y="225.0" width="56" height="20"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P2_V2F101DI" bpmnElement="P2_V2F101">
+        <di:waypoint x="1200.0" y="830"/>
+        <di:waypoint x="1700" y="830"/>
+        <di:waypoint x="1700" y="330"/>
+        <di:waypoint x="1760.0" y="330"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P2_V2F104DI" bpmnElement="P2_V2F104">
+        <di:waypoint x="2240.0" y="330"/>
+        <di:waypoint x="2220" y="330"/>
+        <di:waypoint x="2220" y="430"/>
+        <di:waypoint x="1220" y="430"/>
+        <di:waypoint x="1220" y="510"/>
+        <di:waypoint x="1200.0" y="510"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P2_M0DI" bpmnElement="P2_M0">
+        <di:waypoint x="200" y="1140.0"/>
+        <di:waypoint x="200" y="190"/>
+        <di:waypoint x="178.0" y="190"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="46.599999999999994" y="655.0" width="148.4" height="20"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P2_M1DI" bpmnElement="P2_M1">
+        <di:waypoint x="1040.0" y="330"/>
+        <di:waypoint x="320" y="330"/>
+        <di:waypoint x="320" y="1170"/>
+        <di:waypoint x="300.0" y="1170"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="590.3" y="293.0" width="179.4" height="32"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P2_M2DI" bpmnElement="P2_M2">
+        <di:waypoint x="300.0" y="1170"/>
+        <di:waypoint x="1260" y="1170"/>
+        <di:waypoint x="1260" y="330"/>
+        <di:waypoint x="1280.0" y="330"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="712.0" y="1145.0" width="136.0" height="20"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P2_M3DI" bpmnElement="P2_M3">
+        <di:waypoint x="1760.0" y="330"/>
+        <di:waypoint x="1740" y="330"/>
+        <di:waypoint x="1740" y="410"/>
+        <di:waypoint x="220" y="410"/>
+        <di:waypoint x="220" y="1110"/>
+        <di:waypoint x="200" y="1110"/>
+        <di:waypoint x="200" y="1140.0"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="890.3" y="373.0" width="179.4" height="32"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P2_V2M1DI" bpmnElement="P2_V2M1">
+        <di:waypoint x="300.0" y="1170"/>
+        <di:waypoint x="320" y="1170"/>
+        <di:waypoint x="320" y="1190"/>
+        <di:waypoint x="1980" y="1190"/>
+        <di:waypoint x="1980" y="330"/>
+        <di:waypoint x="2000.0" y="330"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1055.0" y="1153.0" width="190" height="32"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
