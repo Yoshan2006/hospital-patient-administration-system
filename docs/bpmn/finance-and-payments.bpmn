@@ -1,0 +1,771 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="P6_Defs" targetNamespace="https://hpas.example/coursework/bpmn" exporter="HPAS design draft">
+  <bpmn:process id="P6_Process" name="Finance and Payment" isExecutable="false">
+    <bpmn:documentation>FR 4.1–4.6. No full card data in HPAS. Hospital-funded or approved funding may proceed without direct payment. Missing confirmation must be investigated; no automatic duplicate charge. Finance alone decides financial adjustments unless another staff member holds financial authority. Design model only; no runtime implementation or client approval implied.</bpmn:documentation>
+    <bpmn:laneSet id="P6_Lanes">
+      <bpmn:lane id="P6_Lane0" name="Finance Team">
+        <bpmn:flowNodeRef>P6_s</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P6_kind</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P6_fund</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P6_source</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P6_verify</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P6_approved</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P6_charge</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P6_record</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P6_success</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P6_retry</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P6_another</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P6_hold</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P6_urgent</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P6_ref</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P6_oe</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P6_pe</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P6_adjust</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P6_decision</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P6_refundhold</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P6_retain</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P6_adjrecord</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P6_ae</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="P6_Lane1" name="HPAS / payment integration">
+        <bpmn:flowNodeRef>P6_pay</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P6_status</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P6_notify</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P6_unknown</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P6_known</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P6_refund</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P6_refundstatus</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="P6_Lane2" name="Authorised clinical professional">
+        <bpmn:flowNodeRef>P6_override</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P6_ok</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="P6_s" name="Funding or adjustment request">
+      <bpmn:outgoing>P6_F0</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:exclusiveGateway id="P6_kind" name="Request type?">
+      <bpmn:incoming>P6_F0</bpmn:incoming>
+      <bpmn:outgoing>P6_F1</bpmn:outgoing>
+      <bpmn:outgoing>P6_F2</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="P6_fund" name="Identify funding source and approval">
+      <bpmn:incoming>P6_F1</bpmn:incoming>
+      <bpmn:outgoing>P6_F3</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="P6_source" name="Funding outcome?">
+      <bpmn:incoming>P6_F3</bpmn:incoming>
+      <bpmn:outgoing>P6_F4</bpmn:outgoing>
+      <bpmn:outgoing>P6_F5</bpmn:outgoing>
+      <bpmn:outgoing>P6_F6</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="P6_verify" name="Record insurer / funding approval details">
+      <bpmn:incoming>P6_F5</bpmn:incoming>
+      <bpmn:outgoing>P6_F7</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="P6_approved" name="Approval or arrangement recorded?">
+      <bpmn:incoming>P6_F7</bpmn:incoming>
+      <bpmn:outgoing>P6_F8</bpmn:outgoing>
+      <bpmn:outgoing>P6_F9</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="P6_charge" name="Confirm applicable charge / approved payment channel">
+      <bpmn:incoming>P6_F6</bpmn:incoming>
+      <bpmn:outgoing>P6_F10</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="P6_pay" name="Submit secure payment request">
+      <bpmn:incoming>P6_F10</bpmn:incoming>
+      <bpmn:outgoing>P6_F11</bpmn:outgoing>
+      <bpmn:incoming>P6_F17</bpmn:incoming>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="P6_status" name="Payment outcome?">
+      <bpmn:incoming>P6_F11</bpmn:incoming>
+      <bpmn:outgoing>P6_F12</bpmn:outgoing>
+      <bpmn:outgoing>P6_F13</bpmn:outgoing>
+      <bpmn:outgoing>P6_F14</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="P6_record" name="Record verified payment / funding outcome">
+      <bpmn:incoming>P6_F4</bpmn:incoming>
+      <bpmn:incoming>P6_F8</bpmn:incoming>
+      <bpmn:incoming>P6_F12</bpmn:incoming>
+      <bpmn:incoming>P6_F20</bpmn:incoming>
+      <bpmn:outgoing>P6_F23</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="P6_success" name="Financial clearance recorded">
+      <bpmn:incoming>P6_F23</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:serviceTask id="P6_notify" name="Notify patient and responsible team">
+      <bpmn:incoming>P6_F13</bpmn:incoming>
+      <bpmn:outgoing>P6_F15</bpmn:outgoing>
+      <bpmn:incoming>P6_F21</bpmn:incoming>
+    </bpmn:serviceTask>
+    <bpmn:userTask id="P6_retry" name="Review failed / incomplete payment">
+      <bpmn:incoming>P6_F15</bpmn:incoming>
+      <bpmn:outgoing>P6_F16</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="P6_another" name="Another attempt authorised?">
+      <bpmn:incoming>P6_F16</bpmn:incoming>
+      <bpmn:outgoing>P6_F17</bpmn:outgoing>
+      <bpmn:outgoing>P6_F18</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="P6_unknown" name="Flag uncertain / duplicate payment; investigate original">
+      <bpmn:documentation>Notify patient and responsible administrative team if duplicate or incomplete; do not initiate a new payment until the original outcome is known.</bpmn:documentation>
+      <bpmn:incoming>P6_F14</bpmn:incoming>
+      <bpmn:outgoing>P6_F19</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="P6_known" name="Verified outcome?">
+      <bpmn:incoming>P6_F19</bpmn:incoming>
+      <bpmn:outgoing>P6_F20</bpmn:outgoing>
+      <bpmn:outgoing>P6_F21</bpmn:outgoing>
+      <bpmn:outgoing>P6_F22</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="P6_hold" name="Hold for investigation / financial resolution">
+      <bpmn:incoming>P6_F9</bpmn:incoming>
+      <bpmn:incoming>P6_F18</bpmn:incoming>
+      <bpmn:incoming>P6_F22</bpmn:incoming>
+      <bpmn:outgoing>P6_F24</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="P6_urgent" name="Urgent clinical exception requested?">
+      <bpmn:incoming>P6_F24</bpmn:incoming>
+      <bpmn:outgoing>P6_F25</bpmn:outgoing>
+      <bpmn:outgoing>P6_F26</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="P6_override" name="Clinician assesses and records safety reason">
+      <bpmn:incoming>P6_F25</bpmn:incoming>
+      <bpmn:outgoing>P6_F27</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="P6_ok" name="Urgent treatment authorised?">
+      <bpmn:incoming>P6_F27</bpmn:incoming>
+      <bpmn:outgoing>P6_F28</bpmn:outgoing>
+      <bpmn:outgoing>P6_F29</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="P6_ref" name="Refer unresolved finance matter to Finance">
+      <bpmn:incoming>P6_F28</bpmn:incoming>
+      <bpmn:outgoing>P6_F30</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="P6_oe" name="Clinical exception recorded">
+      <bpmn:incoming>P6_F30</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:endEvent id="P6_pe" name="Pending financial resolution">
+      <bpmn:incoming>P6_F26</bpmn:incoming>
+      <bpmn:incoming>P6_F29</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:userTask id="P6_adjust" name="Review charge, funding and payment impact">
+      <bpmn:incoming>P6_F2</bpmn:incoming>
+      <bpmn:outgoing>P6_F31</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="P6_decision" name="Finance decision?">
+      <bpmn:incoming>P6_F31</bpmn:incoming>
+      <bpmn:outgoing>P6_F32</bpmn:outgoing>
+      <bpmn:outgoing>P6_F33</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="P6_refund" name="Send approved full / partial refund">
+      <bpmn:incoming>P6_F32</bpmn:incoming>
+      <bpmn:outgoing>P6_F34</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="P6_refundstatus" name="Refund confirmed?">
+      <bpmn:incoming>P6_F34</bpmn:incoming>
+      <bpmn:outgoing>P6_F35</bpmn:outgoing>
+      <bpmn:outgoing>P6_F36</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="P6_refundhold" name="Investigate / reconcile refund result">
+      <bpmn:incoming>P6_F36</bpmn:incoming>
+      <bpmn:outgoing>P6_F37</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="P6_retain" name="Record retain / transfer / other outcome">
+      <bpmn:incoming>P6_F33</bpmn:incoming>
+      <bpmn:outgoing>P6_F38</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="P6_adjrecord" name="Link adjustment and provider result to account">
+      <bpmn:incoming>P6_F35</bpmn:incoming>
+      <bpmn:incoming>P6_F37</bpmn:incoming>
+      <bpmn:incoming>P6_F38</bpmn:incoming>
+      <bpmn:outgoing>P6_F39</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="P6_ae" name="Adjustment outcome recorded">
+      <bpmn:incoming>P6_F39</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="P6_F0" sourceRef="P6_s" targetRef="P6_kind"/>
+    <bpmn:sequenceFlow id="P6_F1" sourceRef="P6_kind" targetRef="P6_fund" name="Initial funding"/>
+    <bpmn:sequenceFlow id="P6_F2" sourceRef="P6_kind" targetRef="P6_adjust" name="Change / refund"/>
+    <bpmn:sequenceFlow id="P6_F3" sourceRef="P6_fund" targetRef="P6_source"/>
+    <bpmn:sequenceFlow id="P6_F4" sourceRef="P6_source" targetRef="P6_record" name="Hospital-funded"/>
+    <bpmn:sequenceFlow id="P6_F5" sourceRef="P6_source" targetRef="P6_verify" name="Funding / exemption"/>
+    <bpmn:sequenceFlow id="P6_F6" sourceRef="P6_source" targetRef="P6_charge" name="Patient payment"/>
+    <bpmn:sequenceFlow id="P6_F7" sourceRef="P6_verify" targetRef="P6_approved"/>
+    <bpmn:sequenceFlow id="P6_F8" sourceRef="P6_approved" targetRef="P6_record" name="Yes"/>
+    <bpmn:sequenceFlow id="P6_F9" sourceRef="P6_approved" targetRef="P6_hold" name="No"/>
+    <bpmn:sequenceFlow id="P6_F10" sourceRef="P6_charge" targetRef="P6_pay"/>
+    <bpmn:sequenceFlow id="P6_F11" sourceRef="P6_pay" targetRef="P6_status"/>
+    <bpmn:sequenceFlow id="P6_F12" sourceRef="P6_status" targetRef="P6_record" name="Successful"/>
+    <bpmn:sequenceFlow id="P6_F13" sourceRef="P6_status" targetRef="P6_notify" name="Failed / incomplete"/>
+    <bpmn:sequenceFlow id="P6_F14" sourceRef="P6_status" targetRef="P6_unknown" name="Uncertain / duplicate"/>
+    <bpmn:sequenceFlow id="P6_F15" sourceRef="P6_notify" targetRef="P6_retry"/>
+    <bpmn:sequenceFlow id="P6_F16" sourceRef="P6_retry" targetRef="P6_another"/>
+    <bpmn:sequenceFlow id="P6_F17" sourceRef="P6_another" targetRef="P6_pay" name="Yes"/>
+    <bpmn:sequenceFlow id="P6_F18" sourceRef="P6_another" targetRef="P6_hold" name="No"/>
+    <bpmn:sequenceFlow id="P6_F19" sourceRef="P6_unknown" targetRef="P6_known"/>
+    <bpmn:sequenceFlow id="P6_F20" sourceRef="P6_known" targetRef="P6_record" name="Paid"/>
+    <bpmn:sequenceFlow id="P6_F21" sourceRef="P6_known" targetRef="P6_notify" name="Not paid"/>
+    <bpmn:sequenceFlow id="P6_F22" sourceRef="P6_known" targetRef="P6_hold" name="Unresolved"/>
+    <bpmn:sequenceFlow id="P6_F23" sourceRef="P6_record" targetRef="P6_success"/>
+    <bpmn:sequenceFlow id="P6_F24" sourceRef="P6_hold" targetRef="P6_urgent"/>
+    <bpmn:sequenceFlow id="P6_F25" sourceRef="P6_urgent" targetRef="P6_override" name="Yes"/>
+    <bpmn:sequenceFlow id="P6_F26" sourceRef="P6_urgent" targetRef="P6_pe" name="No"/>
+    <bpmn:sequenceFlow id="P6_F27" sourceRef="P6_override" targetRef="P6_ok"/>
+    <bpmn:sequenceFlow id="P6_F28" sourceRef="P6_ok" targetRef="P6_ref" name="Yes"/>
+    <bpmn:sequenceFlow id="P6_F29" sourceRef="P6_ok" targetRef="P6_pe" name="No"/>
+    <bpmn:sequenceFlow id="P6_F30" sourceRef="P6_ref" targetRef="P6_oe"/>
+    <bpmn:sequenceFlow id="P6_F31" sourceRef="P6_adjust" targetRef="P6_decision"/>
+    <bpmn:sequenceFlow id="P6_F32" sourceRef="P6_decision" targetRef="P6_refund" name="Approved refund"/>
+    <bpmn:sequenceFlow id="P6_F33" sourceRef="P6_decision" targetRef="P6_retain" name="Retain / transfer / other"/>
+    <bpmn:sequenceFlow id="P6_F34" sourceRef="P6_refund" targetRef="P6_refundstatus"/>
+    <bpmn:sequenceFlow id="P6_F35" sourceRef="P6_refundstatus" targetRef="P6_adjrecord" name="Yes"/>
+    <bpmn:sequenceFlow id="P6_F36" sourceRef="P6_refundstatus" targetRef="P6_refundhold" name="No / uncertain"/>
+    <bpmn:sequenceFlow id="P6_F37" sourceRef="P6_refundhold" targetRef="P6_adjrecord"/>
+    <bpmn:sequenceFlow id="P6_F38" sourceRef="P6_retain" targetRef="P6_adjrecord"/>
+    <bpmn:sequenceFlow id="P6_F39" sourceRef="P6_adjrecord" targetRef="P6_ae"/>
+  </bpmn:process>
+  <bpmn:collaboration id="P6_Collab">
+    <bpmn:participant id="P6_Hospital" name="Hospital / HPAS" processRef="P6_Process"/>
+    <bpmn:participant id="P6_provider" name="External Payment Service Provider"/>
+    <bpmn:messageFlow id="P6_M0" name="Secure payment request" sourceRef="P6_pay" targetRef="P6_provider"/>
+    <bpmn:messageFlow id="P6_M1" name="Approved refund request" sourceRef="P6_refund" targetRef="P6_provider"/>
+    <bpmn:messageFlow id="P6_M2" name="Payment result" sourceRef="P6_provider" targetRef="P6_pay"/>
+    <bpmn:messageFlow id="P6_M3" name="Transaction status query" sourceRef="P6_unknown" targetRef="P6_provider"/>
+    <bpmn:messageFlow id="P6_M4" name="Verified transaction status" sourceRef="P6_provider" targetRef="P6_unknown"/>
+    <bpmn:messageFlow id="P6_M5" name="Refund result" sourceRef="P6_provider" targetRef="P6_refund"/>
+  </bpmn:collaboration>
+  <bpmndi:BPMNDiagram id="P6_Diagram">
+    <bpmndi:BPMNPlane id="P6_Plane" bpmnElement="P6_Collab">
+      <bpmndi:BPMNShape id="P6_HospitalDI" bpmnElement="P6_Hospital" isHorizontal="true">
+        <dc:Bounds x="40" y="100" width="3480" height="1100"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P6_Lane0DI" bpmnElement="P6_Lane0" isHorizontal="true">
+        <dc:Bounds x="70" y="100" width="3450" height="460"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P6_Lane1DI" bpmnElement="P6_Lane1" isHorizontal="true">
+        <dc:Bounds x="70" y="560" width="3450" height="460"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P6_Lane2DI" bpmnElement="P6_Lane2" isHorizontal="true">
+        <dc:Bounds x="70" y="1020" width="3450" height="180"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P6_sDI" bpmnElement="P6_s">
+        <dc:Bounds x="142.0" y="172.0" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="80" y="213.0" width="160" height="34"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P6_kindDI" bpmnElement="P6_kind">
+        <dc:Bounds x="375.0" y="165.0" width="50" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="320" y="220.0" width="160" height="34"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P6_fundDI" bpmnElement="P6_fund">
+        <dc:Bounds x="560.0" y="150.0" width="160" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P6_sourceDI" bpmnElement="P6_source">
+        <dc:Bounds x="855.0" y="165.0" width="50" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="800" y="220.0" width="160" height="34"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P6_verifyDI" bpmnElement="P6_verify">
+        <dc:Bounds x="1040.0" y="290.0" width="160" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P6_approvedDI" bpmnElement="P6_approved">
+        <dc:Bounds x="1335.0" y="305.0" width="50" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1280" y="360.0" width="160" height="34"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P6_chargeDI" bpmnElement="P6_charge">
+        <dc:Bounds x="1040.0" y="150.0" width="160" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P6_payDI" bpmnElement="P6_pay">
+        <dc:Bounds x="1280.0" y="610.0" width="160" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P6_statusDI" bpmnElement="P6_status">
+        <dc:Bounds x="1575.0" y="625.0" width="50" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1520" y="680.0" width="160" height="34"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P6_recordDI" bpmnElement="P6_record">
+        <dc:Bounds x="2240.0" y="150.0" width="160" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P6_successDI" bpmnElement="P6_success">
+        <dc:Bounds x="2542.0" y="172.0" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2480" y="213.0" width="160" height="34"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P6_notifyDI" bpmnElement="P6_notify">
+        <dc:Bounds x="1760.0" y="750.0" width="160" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P6_retryDI" bpmnElement="P6_retry">
+        <dc:Bounds x="1760.0" y="290.0" width="160" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P6_anotherDI" bpmnElement="P6_another">
+        <dc:Bounds x="2055.0" y="305.0" width="50" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2000" y="360.0" width="160" height="34"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P6_unknownDI" bpmnElement="P6_unknown">
+        <dc:Bounds x="1760.0" y="890.0" width="160" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P6_knownDI" bpmnElement="P6_known">
+        <dc:Bounds x="2055.0" y="905.0" width="50" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2000" y="960.0" width="160" height="34"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P6_holdDI" bpmnElement="P6_hold">
+        <dc:Bounds x="2480.0" y="430.0" width="160" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P6_urgentDI" bpmnElement="P6_urgent">
+        <dc:Bounds x="2775.0" y="445.0" width="50" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2720" y="500.0" width="160" height="34"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P6_overrideDI" bpmnElement="P6_override">
+        <dc:Bounds x="2720.0" y="1070.0" width="160" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P6_okDI" bpmnElement="P6_ok">
+        <dc:Bounds x="3015.0" y="1085.0" width="50" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2960" y="1140.0" width="160" height="34"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P6_refDI" bpmnElement="P6_ref">
+        <dc:Bounds x="2960.0" y="290.0" width="160" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P6_oeDI" bpmnElement="P6_oe">
+        <dc:Bounds x="3262.0" y="312.0" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3200" y="353.0" width="160" height="34"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P6_peDI" bpmnElement="P6_pe">
+        <dc:Bounds x="3262.0" y="452.0" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3200" y="493.0" width="160" height="34"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P6_adjustDI" bpmnElement="P6_adjust">
+        <dc:Bounds x="560.0" y="430.0" width="160" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P6_decisionDI" bpmnElement="P6_decision">
+        <dc:Bounds x="855.0" y="445.0" width="50" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="800" y="500.0" width="160" height="34"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P6_refundDI" bpmnElement="P6_refund">
+        <dc:Bounds x="1040.0" y="890.0" width="160" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P6_refundstatusDI" bpmnElement="P6_refundstatus">
+        <dc:Bounds x="1335.0" y="905.0" width="50" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1280" y="960.0" width="160" height="34"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P6_refundholdDI" bpmnElement="P6_refundhold">
+        <dc:Bounds x="1280.0" y="430.0" width="160" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P6_retainDI" bpmnElement="P6_retain">
+        <dc:Bounds x="1040.0" y="430.0" width="160" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P6_adjrecordDI" bpmnElement="P6_adjrecord">
+        <dc:Bounds x="1520.0" y="430.0" width="160" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P6_aeDI" bpmnElement="P6_ae">
+        <dc:Bounds x="1822.0" y="452.0" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1760" y="493.0" width="160" height="34"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P6_providerDI" bpmnElement="P6_provider" isHorizontal="true">
+        <dc:Bounds x="1300" y="1280" width="200" height="70"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="P6_F0DI" bpmnElement="P6_F0">
+        <di:waypoint x="160" y="172.0"/>
+        <di:waypoint x="160" y="140"/>
+        <di:waypoint x="400" y="140"/>
+        <di:waypoint x="400" y="165.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P6_F1DI" bpmnElement="P6_F1">
+        <di:waypoint x="400" y="165.0"/>
+        <di:waypoint x="400" y="140"/>
+        <di:waypoint x="540" y="140"/>
+        <di:waypoint x="540" y="190"/>
+        <di:waypoint x="560.0" y="190"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="425.0" y="105.0" width="90" height="30"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P6_F2DI" bpmnElement="P6_F2">
+        <di:waypoint x="400" y="215.0"/>
+        <di:waypoint x="400" y="470"/>
+        <di:waypoint x="560.0" y="470"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="407.0" y="327.5" width="90" height="30"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P6_F3DI" bpmnElement="P6_F3">
+        <di:waypoint x="720.0" y="190"/>
+        <di:waypoint x="830" y="190"/>
+        <di:waypoint x="830" y="140"/>
+        <di:waypoint x="880" y="140"/>
+        <di:waypoint x="880" y="165.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P6_F4DI" bpmnElement="P6_F4">
+        <di:waypoint x="880" y="165.0"/>
+        <di:waypoint x="880" y="130"/>
+        <di:waypoint x="2220" y="130"/>
+        <di:waypoint x="2220" y="190"/>
+        <di:waypoint x="2240.0" y="190"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1505.0" y="135.0" width="90" height="30"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P6_F5DI" bpmnElement="P6_F5">
+        <di:waypoint x="880" y="215.0"/>
+        <di:waypoint x="880" y="330"/>
+        <di:waypoint x="1040.0" y="330"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="887.0" y="257.5" width="114" height="30"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P6_F6DI" bpmnElement="P6_F6">
+        <di:waypoint x="880" y="165.0"/>
+        <di:waypoint x="880" y="140"/>
+        <di:waypoint x="1020" y="140"/>
+        <di:waypoint x="1020" y="190"/>
+        <di:waypoint x="1040.0" y="190"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="905.0" y="105.0" width="90" height="30"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P6_F7DI" bpmnElement="P6_F7">
+        <di:waypoint x="1200.0" y="330"/>
+        <di:waypoint x="1310" y="330"/>
+        <di:waypoint x="1310" y="280"/>
+        <di:waypoint x="1360" y="280"/>
+        <di:waypoint x="1360" y="305.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P6_F8DI" bpmnElement="P6_F8">
+        <di:waypoint x="1360" y="305.0"/>
+        <di:waypoint x="1360" y="190"/>
+        <di:waypoint x="2240.0" y="190"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1367.0" y="232.5" width="78" height="30"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P6_F9DI" bpmnElement="P6_F9">
+        <di:waypoint x="1360" y="355.0"/>
+        <di:waypoint x="1360" y="410"/>
+        <di:waypoint x="2460" y="410"/>
+        <di:waypoint x="2460" y="470"/>
+        <di:waypoint x="2480.0" y="470"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1871.0" y="375.0" width="78" height="30"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P6_F10DI" bpmnElement="P6_F10">
+        <di:waypoint x="1200.0" y="190"/>
+        <di:waypoint x="1260" y="190"/>
+        <di:waypoint x="1260" y="650"/>
+        <di:waypoint x="1280.0" y="650"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P6_F11DI" bpmnElement="P6_F11">
+        <di:waypoint x="1440.0" y="650"/>
+        <di:waypoint x="1550" y="650"/>
+        <di:waypoint x="1550" y="600"/>
+        <di:waypoint x="1600" y="600"/>
+        <di:waypoint x="1600" y="625.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P6_F12DI" bpmnElement="P6_F12">
+        <di:waypoint x="1600" y="625.0"/>
+        <di:waypoint x="1600" y="530"/>
+        <di:waypoint x="2220" y="530"/>
+        <di:waypoint x="2220" y="190"/>
+        <di:waypoint x="2240.0" y="190"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1607.0" y="562.5" width="78" height="30"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P6_F13DI" bpmnElement="P6_F13">
+        <di:waypoint x="1600" y="675.0"/>
+        <di:waypoint x="1600" y="790"/>
+        <di:waypoint x="1760.0" y="790"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1607.0" y="717.5" width="114" height="30"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P6_F14DI" bpmnElement="P6_F14">
+        <di:waypoint x="1600" y="675.0"/>
+        <di:waypoint x="1600" y="700"/>
+        <di:waypoint x="1740" y="700"/>
+        <di:waypoint x="1740" y="930"/>
+        <di:waypoint x="1760.0" y="930"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1747.0" y="850.6" width="126" height="30"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P6_F15DI" bpmnElement="P6_F15">
+        <di:waypoint x="1920.0" y="790"/>
+        <di:waypoint x="1940" y="790"/>
+        <di:waypoint x="1940" y="330"/>
+        <di:waypoint x="1920.0" y="330"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P6_F16DI" bpmnElement="P6_F16">
+        <di:waypoint x="1920.0" y="330"/>
+        <di:waypoint x="2030" y="330"/>
+        <di:waypoint x="2030" y="280"/>
+        <di:waypoint x="2080" y="280"/>
+        <di:waypoint x="2080" y="305.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P6_F17DI" bpmnElement="P6_F17">
+        <di:waypoint x="2080" y="355.0"/>
+        <di:waypoint x="2080" y="610"/>
+        <di:waypoint x="1460" y="610"/>
+        <di:waypoint x="1460" y="650"/>
+        <di:waypoint x="1440.0" y="650"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2087.0" y="467.5" width="78" height="30"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P6_F18DI" bpmnElement="P6_F18">
+        <di:waypoint x="2080" y="355.0"/>
+        <di:waypoint x="2080" y="380"/>
+        <di:waypoint x="2450" y="380"/>
+        <di:waypoint x="2450" y="470"/>
+        <di:waypoint x="2480.0" y="470"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2226.0" y="345.0" width="78" height="30"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P6_F19DI" bpmnElement="P6_F19">
+        <di:waypoint x="1920.0" y="930"/>
+        <di:waypoint x="2030" y="930"/>
+        <di:waypoint x="2030" y="880"/>
+        <di:waypoint x="2080" y="880"/>
+        <di:waypoint x="2080" y="905.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P6_F20DI" bpmnElement="P6_F20">
+        <di:waypoint x="2080" y="905.0"/>
+        <di:waypoint x="2080" y="540"/>
+        <di:waypoint x="2320" y="540"/>
+        <di:waypoint x="2320" y="230.0"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2087.0" y="707.5" width="78" height="30"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P6_F21DI" bpmnElement="P6_F21">
+        <di:waypoint x="2080" y="905.0"/>
+        <di:waypoint x="2080" y="880"/>
+        <di:waypoint x="1940" y="880"/>
+        <di:waypoint x="1940" y="790"/>
+        <di:waypoint x="1920.0" y="790"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1971.0" y="845.0" width="78" height="30"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P6_F22DI" bpmnElement="P6_F22">
+        <di:waypoint x="2080" y="905.0"/>
+        <di:waypoint x="2080" y="880"/>
+        <di:waypoint x="2460" y="880"/>
+        <di:waypoint x="2460" y="470"/>
+        <di:waypoint x="2480.0" y="470"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2231.0" y="845.0" width="78" height="30"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P6_F23DI" bpmnElement="P6_F23">
+        <di:waypoint x="2400.0" y="190"/>
+        <di:waypoint x="2542.0" y="190"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P6_F24DI" bpmnElement="P6_F24">
+        <di:waypoint x="2640.0" y="470"/>
+        <di:waypoint x="2750" y="470"/>
+        <di:waypoint x="2750" y="420"/>
+        <di:waypoint x="2800" y="420"/>
+        <di:waypoint x="2800" y="445.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P6_F25DI" bpmnElement="P6_F25">
+        <di:waypoint x="2800" y="495.0"/>
+        <di:waypoint x="2800" y="1070.0"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2807.0" y="767.5" width="78" height="30"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P6_F26DI" bpmnElement="P6_F26">
+        <di:waypoint x="2800" y="445.0"/>
+        <di:waypoint x="2800" y="420"/>
+        <di:waypoint x="3280" y="420"/>
+        <di:waypoint x="3280" y="452.0"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3001.0" y="385.0" width="78" height="30"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P6_F27DI" bpmnElement="P6_F27">
+        <di:waypoint x="2880.0" y="1110"/>
+        <di:waypoint x="2990" y="1110"/>
+        <di:waypoint x="2990" y="1060"/>
+        <di:waypoint x="3040" y="1060"/>
+        <di:waypoint x="3040" y="1085.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P6_F28DI" bpmnElement="P6_F28">
+        <di:waypoint x="3040" y="1085.0"/>
+        <di:waypoint x="3040" y="370.0"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3047.0" y="712.5" width="78" height="30"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P6_F29DI" bpmnElement="P6_F29">
+        <di:waypoint x="3040" y="1085.0"/>
+        <di:waypoint x="3040" y="1060"/>
+        <di:waypoint x="3280" y="1060"/>
+        <di:waypoint x="3280" y="488.0"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3121.0" y="1025.0" width="78" height="30"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P6_F30DI" bpmnElement="P6_F30">
+        <di:waypoint x="3120.0" y="330"/>
+        <di:waypoint x="3262.0" y="330"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P6_F31DI" bpmnElement="P6_F31">
+        <di:waypoint x="720.0" y="470"/>
+        <di:waypoint x="830" y="470"/>
+        <di:waypoint x="830" y="420"/>
+        <di:waypoint x="880" y="420"/>
+        <di:waypoint x="880" y="445.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P6_F32DI" bpmnElement="P6_F32">
+        <di:waypoint x="880" y="495.0"/>
+        <di:waypoint x="880" y="930"/>
+        <di:waypoint x="1040.0" y="930"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="887.0" y="697.5" width="90" height="30"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P6_F33DI" bpmnElement="P6_F33">
+        <di:waypoint x="880" y="445.0"/>
+        <di:waypoint x="880" y="420"/>
+        <di:waypoint x="1020" y="420"/>
+        <di:waypoint x="1020" y="470"/>
+        <di:waypoint x="1040.0" y="470"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="875.0" y="373.0" width="150" height="42"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P6_F34DI" bpmnElement="P6_F34">
+        <di:waypoint x="1200.0" y="930"/>
+        <di:waypoint x="1310" y="930"/>
+        <di:waypoint x="1310" y="880"/>
+        <di:waypoint x="1360" y="880"/>
+        <di:waypoint x="1360" y="905.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P6_F35DI" bpmnElement="P6_F35">
+        <di:waypoint x="1360" y="905.0"/>
+        <di:waypoint x="1360" y="710"/>
+        <di:waypoint x="1500" y="710"/>
+        <di:waypoint x="1500" y="470"/>
+        <di:waypoint x="1520.0" y="470"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1367.0" y="792.5" width="78" height="30"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P6_F36DI" bpmnElement="P6_F36">
+        <di:waypoint x="1360" y="905.0"/>
+        <di:waypoint x="1360" y="880"/>
+        <di:waypoint x="1260" y="880"/>
+        <di:waypoint x="1260" y="470"/>
+        <di:waypoint x="1280.0" y="470"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1268.0" y="845.0" width="84" height="30"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P6_F37DI" bpmnElement="P6_F37">
+        <di:waypoint x="1440.0" y="470"/>
+        <di:waypoint x="1520.0" y="470"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P6_F38DI" bpmnElement="P6_F38">
+        <di:waypoint x="1200.0" y="470"/>
+        <di:waypoint x="1250" y="470"/>
+        <di:waypoint x="1250" y="400"/>
+        <di:waypoint x="1500" y="400"/>
+        <di:waypoint x="1500" y="470"/>
+        <di:waypoint x="1520.0" y="470"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P6_F39DI" bpmnElement="P6_F39">
+        <di:waypoint x="1680.0" y="470"/>
+        <di:waypoint x="1822.0" y="470"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P6_M0DI" bpmnElement="P6_M0">
+        <di:waypoint x="1280.0" y="650"/>
+        <di:waypoint x="1260" y="650"/>
+        <di:waypoint x="1260" y="1260"/>
+        <di:waypoint x="1320" y="1260"/>
+        <di:waypoint x="1320" y="1280.0"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1267.0" y="1074.2" width="132" height="30"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P6_M1DI" bpmnElement="P6_M1">
+        <di:waypoint x="1200.0" y="930"/>
+        <di:waypoint x="1220" y="930"/>
+        <di:waypoint x="1220" y="1250"/>
+        <di:waypoint x="1360" y="1250"/>
+        <di:waypoint x="1360" y="1280.0"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1221.0" y="1215.0" width="138" height="30"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P6_M2DI" bpmnElement="P6_M2">
+        <di:waypoint x="1380" y="1280.0"/>
+        <di:waypoint x="1380" y="1260"/>
+        <di:waypoint x="1460" y="1260"/>
+        <di:waypoint x="1460" y="650"/>
+        <di:waypoint x="1440.0" y="650"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1467.0" y="940.0" width="84" height="30"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P6_M3DI" bpmnElement="P6_M3">
+        <di:waypoint x="1760.0" y="930"/>
+        <di:waypoint x="1440" y="930"/>
+        <di:waypoint x="1440" y="1260"/>
+        <di:waypoint x="1420" y="1260"/>
+        <di:waypoint x="1420" y="1280.0"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1528.0" y="895.0" width="144" height="30"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P6_M4DI" bpmnElement="P6_M4">
+        <di:waypoint x="1440" y="1280.0"/>
+        <di:waypoint x="1440" y="1260"/>
+        <di:waypoint x="1740" y="1260"/>
+        <di:waypoint x="1740" y="930"/>
+        <di:waypoint x="1760.0" y="930"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1512.0" y="1213.0" width="156" height="42"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P6_M5DI" bpmnElement="P6_M5">
+        <di:waypoint x="1480" y="1280.0"/>
+        <di:waypoint x="1480" y="1240"/>
+        <di:waypoint x="1230" y="1240"/>
+        <di:waypoint x="1230" y="930"/>
+        <di:waypoint x="1200.0" y="930"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1371.0" y="1205.0" width="78" height="30"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
